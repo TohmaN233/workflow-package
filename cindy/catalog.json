@@ -11,21 +11,22 @@
       "id": "live2d-character-factory-v1",
       "name": "live2d-character-factory",
       "platform": "cindy",
-      "package_version": "1.0.3",
-      "workflow_revision": 12,
+      "package_version": "1.0.4",
+      "workflow_revision": 13,
       "format": "caw.workflow.bundle.v1",
       "path": "cindy/live2d-character-factory/live2d-character-factory.caw.json",
-      "file_sha256": "ed314bea3c53180e9d371ba58d8436ee6cfb1adce0ac33d355ed80f6e0032bc0",
-      "file_bytes": 770522,
+      "file_sha256": "b507a0bb5a23d261c4f5d09434e195080e25de28aad62e3eb91f215a1b2094e6",
+      "file_bytes": 797112,
       "node_count": 17,
       "edge_count": 21,
       "lane_count": 3,
-      "bundled_asset_count": 19,
+      "bundled_asset_count": 20,
       "license": "AGPL-3.0",
       "upstream_projects": [
         {
           "name": "Misakago/langcore-live2d-studio",
           "repository": "https://github.com/Misakago/langcore-live2d-studio",
+          "pinned_commit": "2b0935d510871a1e6a7c583abaa8ac1980855881",
           "license": "AGPL-3.0 (code only; CC BY-NC-ND 4.0 demo art excluded)"
         },
         {
@@ -62,7 +63,7 @@
           {
             "id": "live2d_pipeline",
             "target_subdir": "toolkits/live2d-pipeline",
-            "file_count": 16
+            "file_count": 17
           },
           {
             "id": "open_web_preview",
@@ -72,7 +73,13 @@
         ],
         "runtime_tools": [
           "Chrome / Edge / Chromium (for headless WebGL2 1:1 macro QA)",
-          "Image generation capability in Lane 1 (e.g. Nano Banana 3 / image-generator)"
+          "Image generation in Lane 1: default builtin_chroma (free built-in image-generator), or optional cindy_media_rgba / gemini_batch_split"
+        ],
+        "optional_python_packages": [
+          "opencv-python-headless>=4.9.0"
+        ],
+        "optional_env_vars": [
+          "GEMINI_API_KEY (only if explicitly choosing image_backend=gemini_batch_split; unset by default)"
         ]
       }
     }

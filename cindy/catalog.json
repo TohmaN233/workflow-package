@@ -11,16 +11,16 @@
       "id": "live2d-character-factory-v1",
       "name": "live2d-character-factory",
       "platform": "cindy",
-      "package_version": "1.0.4",
-      "workflow_revision": 13,
+      "package_version": "1.0.5",
+      "workflow_revision": 14,
       "format": "caw.workflow.bundle.v1",
       "path": "cindy/live2d-character-factory/live2d-character-factory.caw.json",
-      "file_sha256": "b507a0bb5a23d261c4f5d09434e195080e25de28aad62e3eb91f215a1b2094e6",
-      "file_bytes": 797112,
-      "node_count": 17,
-      "edge_count": 21,
+      "file_sha256": "e6e09c677d3119655382dc19908494fe8ae400f4c0113dcdb3012772eac3890c",
+      "file_bytes": 863194,
+      "node_count": 22,
+      "edge_count": 28,
       "lane_count": 3,
-      "bundled_asset_count": 20,
+      "bundled_asset_count": 21,
       "license": "AGPL-3.0",
       "upstream_projects": [
         {
@@ -63,7 +63,7 @@
           {
             "id": "live2d_pipeline",
             "target_subdir": "toolkits/live2d-pipeline",
-            "file_count": 17
+            "file_count": 18
           },
           {
             "id": "open_web_preview",

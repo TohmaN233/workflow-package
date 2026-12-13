@@ -11,16 +11,16 @@
       "id": "live2d-character-factory-v1",
       "name": "live2d-character-factory",
       "platform": "cindy",
-      "package_version": "1.0.0",
-      "workflow_revision": 8,
+      "package_version": "1.0.1",
+      "workflow_revision": 10,
       "format": "caw.workflow.bundle.v1",
       "path": "cindy/live2d-character-factory/live2d-character-factory.caw.json",
-      "file_sha256": "d69a3f38f4b782fce3b0c16022c4f2e1ed198140bbb3523003c2edb00769652c",
-      "file_bytes": 658221,
+      "file_sha256": "96553b53c109cabb0e2e2637bed7ca1df5bdb780c2367911b180c2c5e5ab0b11",
+      "file_bytes": 758769,
       "node_count": 17,
       "edge_count": 21,
       "lane_count": 3,
-      "bundled_asset_count": 15,
+      "bundled_asset_count": 19,
       "license": "AGPL-3.0",
       "upstream_projects": [
         {
@@ -62,15 +62,17 @@
           {
             "id": "live2d_pipeline",
             "target_subdir": "toolkits/live2d-pipeline",
-            "file_count": 15
+            "file_count": 16
+          },
+          {
+            "id": "open_web_preview",
+            "target_subdir": "toolkits/live2d-preview",
+            "file_count": 3
           }
         ],
         "runtime_tools": [
           "Chrome / Edge / Chromium (for headless WebGL2 1:1 macro QA)",
           "Image generation capability in Lane 1 (e.g. Nano Banana 3 / image-generator)"
-        ],
-        "optional": [
-          "open_web_preview (local dual-engine preview launcher)"
         ]
       }
     }

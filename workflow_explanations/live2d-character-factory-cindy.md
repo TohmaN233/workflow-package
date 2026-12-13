@@ -2,7 +2,7 @@
 
 [中文](live2d-character-factory-cindy.zh-CN.md) · [Download Cindy bundle](../cindy/live2d-character-factory/live2d-character-factory.caw.json) · [Catalog](../cindy/catalog.json)
 
-End-to-end Live2D character production workflow for **C(indy)AW** (`c-agent-workflow`), exported as a self-contained portable `caw.workflow.bundle.v1` package (**1.0.0**, workflow revision **8**, **17 nodes**, **21 edges**, **3 lanes**, **15 bundled toolkit files**).
+End-to-end Live2D character production workflow for **C(indy)AW** (`c-agent-workflow`), exported as a self-contained portable `caw.workflow.bundle.v1` package (**1.0.1**, workflow revision **10**, **17 nodes**, **21 edges**, **3 lanes**, **19 bundled toolkit & preview files**).
 
 It converts character reference art into a **True-4K (`2880×3840`)** or **Bust (`1440×1920`)** Live2D Cubism `.moc3` model (default: a single unified `.moc3` with native `.exp3.json` toggle expressions and `0 UNKNOWN` layers), standalone WASM Web player, and a zero-SDK WebGL2 interactive Studio.
 
@@ -17,7 +17,7 @@ It converts character reference art into a **True-4K (`2880×3840`)** or **Bust 
 1. Install and enable the **C(indy)AW** (`c-agent-workflow`) plugin in Cindy.
 2. Download [live2d-character-factory.caw.json](../cindy/live2d-character-factory/live2d-character-factory.caw.json) and import it via C(indy)AW Studio (**Import Workflow**) or `caw_import_workflow`. [cindy/catalog.json](../cindy/catalog.json) records its exact `file_sha256`, revision and dependencies.
 3. Personal model routes are stripped on export; bind your own models to the 3 role slots (`art_director_binding`, `engineer_binding`, `reviewer_binding`) in C(indy)AW using each slot's `recommendedModelHint`. Lane 1 requires multimodal image generation (such as Nano Banana 3 / image generation tools) and Lane 3 requires multimodal vision review.
-4. Run **Check Env / Auto-Install** in C(indy)AW (or `caw_check_environment({ workflowId: "live2d-character-factory-v1", autoInstall: true })`). This extracts all 15 bundled `live2d-pipeline` files with SHA-256 verification into `~/.cindy-caw/toolkits/live2d-pipeline` and installs missing Python dependencies (`pillow`, `numpy`, `scipy`, `psd-tools`).
+4. Run **Check Env / Auto-Install** in C(indy)AW (or `caw_check_environment({ workflowId: "live2d-character-factory-v1", autoInstall: true })`). This extracts all 16 bundled `live2d-pipeline` files into `~/.cindy-caw/toolkits/live2d-pipeline` and all 3 bundled cross-platform dual-engine preview portal files (`open_web_preview.py` + `preview_portal/`) into `~/.cindy-caw/toolkits/live2d-preview` with SHA-256 verification, installs missing Python dependencies (`pillow`, `numpy`, `scipy`, `psd-tools`), and auto-locates or installs FFmpeg via the bundled `scripts/ensure_ffmpeg.py` helper on Windows (handling pre-existing WinGet packages without failing on upgrade).
 5. Ensure **Python 3.10+**, **Node.js 18+**, **Git**, **FFmpeg**, and a local **Chrome / Edge / Chromium** browser (for headless WebGL2 1:1 macro QA) are available. On first run, Stage 0 (`bootstrap --auto-fetch`) clones `Misakago/langcore-live2d-studio`, strips its sample character art, applies the bundled `patches/web_studio_v5.patch.txt`, and downloads the official portable `tsunehimatoi/psd2live` v3.9.1 release for your OS/architecture.
 
 ## Required Run Inputs

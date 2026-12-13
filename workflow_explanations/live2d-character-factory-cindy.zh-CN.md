@@ -1,0 +1,35 @@
+# Cindy 版 Live2D 角色工厂（Live2D Character Factory）
+
+[English](live2d-character-factory-cindy.md) · [下载 Cindy 工作流包](../cindy/live2d-character-factory/live2d-character-factory.caw.json) · [目录清单](../cindy/catalog.json)
+
+面向 **C(indy)AW**（`c-agent-workflow`）的端到端 Live2D 角色生产工作流，以自包含便携格式 `caw.workflow.bundle.v1` 导出（版本 **1.0.0**，工作流修订 **8**，共 **17 个节点**、**21 条边**、**3 条泳道**、内嵌 **15 个工具脚本与补丁文件**）。
+
+该工作流可将角色设定图转换为 **真 4K（`2880×3840`）** 或 **半身（`1440×1920`）** Live2D Cubism `.moc3` 模型（默认输出单 `.moc3` + 原生 `.exp3.json` 热键开关，`0 UNKNOWN` 图层）、独立 WASM 网页播放器，以及零 SDK 的 WebGL2 交互式预览工作室。
+
+## 工作流结构
+
+- **泳道 1 · Art Director & HITL（美术总监与人工验收）**：编写 `character_spec.json`、生成立绘主图与表情联系表，经 **HITL #1** 确认主图后生成多区部件图；终审阶段负责 **HITL #2** 用户验收，并在驳回时通过 `final_feedback_router` 跨泳道派发返修单。
+- **泳道 2 · Pipeline Engineer & Surgical Repair（管线工程与精准修复）**：执行零 token 确定性门禁（`cut_qa` 切图像素断言门禁与 `build_export` 构建导出门禁），在门禁失败或审核/用户驳回时精准修复配置、切图掩码、补丁或 PSD2Live 绑定后回环复检。
+- **泳道 3 · Independent Multimodal Visual Auditor（只读独立多模态视觉审计）**：将 1:1 WebGL2 实时微距渲染（六向视线、五阶段眨眼、张口、颈领衔接）及 PSD2Live 原生姿态证明图与角色参考图逐项核对，通过后再交由用户终审。
+
+## 安装与准备
+
+1. 在 Cindy 中安装并启用 **C(indy)AW**（`c-agent-workflow`）插件。
+2. 下载 [live2d-character-factory.caw.json](../cindy/live2d-character-factory/live2d-character-factory.caw.json)，在 C(indy)AW 编排台选择 **导入工作流**（或调用 `caw_import_workflow`）。[cindy/catalog.json](../cindy/catalog.json) 记录了精确的 `file_sha256`、版本号与依赖项。
+3. 导出时已清空个人模型路由，保留各角色槽位的 `recommendedModelHint`；导入后请在 C(indy)AW 中为 3 个角色绑定本机可用模型（`art_director_binding`、`engineer_binding`、`reviewer_binding`）。泳道 1 需要具备多模态生图能力（如 Nano Banana 3 / 图像生成工具），泳道 3 需要具备多模态看图审计能力。
+4. 在 C(indy)AW 中点击 **检查环境 / 自动安装**（或调用 `caw_check_environment({ workflowId: "live2d-character-factory-v1", autoInstall: true })`）。工具会自动按 SHA-256 校验释放内嵌的 15 个 `live2d-pipeline` 脚本与补丁到 `~/.cindy-caw/toolkits/live2d-pipeline`，并安装缺失的 Python 依赖（`pillow`、`numpy`、`scipy`、`psd-tools`）。
+5. 确认本机已安装 **Python 3.10+**、**Node.js 18+**、**Git**、**FFmpeg** 及 **Chrome / Edge / Chromium**（用于无头 WebGL2 1:1 微距 QA）。首次运行 Stage 0（`bootstrap --auto-fetch`）时，会自动克隆 `Misakago/langcore-live2d-studio`、清除其示例角色素材、应用内置引擎补丁 `patches/web_studio_v5.patch.txt`，并按系统架构从上游 GitHub Releases 下载官方 `tsunehimatoi/psd2live` v3.9.1 便携版。
+
+## 运行输入
+
+- `reference_images`：角色参考图路径（单张、逗号分隔或目录）。
+- `workspace_dir`：角色工程与交付物输出目录。
+- `character_brief`：角色设定说明、风格要求与可开关配件/形态（如面纱、眼镜、外套）。
+- 可选覆盖项：`scope`（`auto` | `bust` | `full_body_4k`）、`variant_export_mode`（`single_toggle` | `split_models`）、`pipeline_dir`（默认由 `{{env.live2d_pipeline}}` 自动解析）。
+
+## 上游致谢与许可证
+
+本工作流包内置的便携脚本与补丁采用 **AGPL-3.0** 协议，并基于以下两个上游开源项目构建；安装包旁保留 [UPSTREAM-LICENSE.txt](../cindy/live2d-character-factory/UPSTREAM-LICENSE.txt)（完整的 `CREDITS.md` 与 `LICENSE.txt` 也已嵌入 `bundledAssets`）：
+
+- [Misakago/langcore-live2d-studio](https://github.com/Misakago/langcore-live2d-studio) —— 代码与技能采用 **AGPL-3.0**。其上游示例角色素材（`public/model/**`，采用 **CC BY-NC-ND 4.0**）**绝不**包含在本包内，Stage 0 引导时会在应用引擎补丁前自动删除示例素材目录。
+- [tsunehimatoi/psd2live](https://github.com/tsunehimatoi/psd2live) —— 采用 **GPL-3.0**。官方 v3.9.1 便携版不在工作流 JSON 中二次分发，运行 Stage 0 时直接从上游 GitHub Releases 按需下载。

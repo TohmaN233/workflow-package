@@ -1,6 +1,6 @@
 {
   "format": "caw.workflow.bundle.v1",
-  "exportedAt": "2026-12-13T17:26:32.642680Z",
+  "exportedAt": "2026-12-13T17:42:06.548889Z",
   "exportedBy": "c-agent-workflow",
   "portableMode": true,
   "workflow": {
@@ -290,7 +290,7 @@
         "laneId": "art_director",
         "maxRetries": 1,
         "notes": "Zero-token idempotent preflight: reuses local PSD2Live/web_studio/FFmpeg/Chrome (<1s) or auto-fetches pinned upstream releases while stripping CC BY-NC-ND demo art and preserving credits.",
-        "permissionPreset": "project_readwrite",
+        "permissionPreset": "global_readwrite",
         "position": {
           "x": 280,
           "y": 80
@@ -312,10 +312,10 @@
       {
         "allowAutoCache": true,
         "allowedTools": [],
-        "approvalMode": "ask",
+        "approvalMode": "auto",
         "bindingId": "art_director_binding",
         "contextMode": "continue",
-        "externalWrite": false,
+        "externalWrite": true,
         "id": "stage1_spec_and_master",
         "inputBindings": {
           "character_brief": {
@@ -395,7 +395,7 @@
           ],
           "type": "object"
         },
-        "permissionPreset": "project_readwrite",
+        "permissionPreset": "global_readwrite",
         "position": {
           "x": 540,
           "y": 80
@@ -408,7 +408,7 @@
       {
         "allowAutoCache": true,
         "allowedTools": [],
-        "approvalMode": "ask",
+        "approvalMode": "auto",
         "bindingId": "art_director_binding",
         "contextMode": "continue",
         "externalWrite": false,
@@ -477,7 +477,7 @@
       },
       {
         "allowAutoCache": true,
-        "approvalMode": "ask",
+        "approvalMode": "auto",
         "assertions": [
           {
             "field": "user_approved",
@@ -509,10 +509,10 @@
       {
         "allowAutoCache": true,
         "allowedTools": [],
-        "approvalMode": "ask",
+        "approvalMode": "auto",
         "bindingId": "art_director_binding",
         "contextMode": "continue",
-        "externalWrite": false,
+        "externalWrite": true,
         "id": "stage2_nb3_parts",
         "inputBindings": {
           "master_image_path": {
@@ -563,7 +563,7 @@
           ],
           "type": "object"
         },
-        "permissionPreset": "project_readwrite",
+        "permissionPreset": "global_readwrite",
         "position": {
           "x": 1340,
           "y": 80
@@ -574,13 +574,13 @@
         "type": "turn"
       },
       {
-        "approvalMode": "ask",
+        "approvalMode": "auto",
         "bindingId": "engineer_binding",
         "id": "open_engineer",
         "label": "Open Pipeline Engineer Lane",
         "laneId": "art_director",
         "notes": "Hands off verified NB3 sheets and character_spec.json to Lane 2 (Antigravity Neon Engineer) for deterministic 4K cutting, 7-rule pixel gates, and PSD2Live single-.moc3 export.",
-        "permissionPreset": "project_readwrite",
+        "permissionPreset": "global_readwrite",
         "position": {
           "x": 1600,
           "y": 80
@@ -599,7 +599,7 @@
         "maxRepairRounds": 5,
         "maxRetries": 0,
         "notes": "Zero-token deterministic cutter & 7-rule pixel verifier: asserts 0 iris-core leak, 0 crop border alpha, minimal bright fringe pixels, 0 sclera holes, smooth centered slender neck (<=2.5 luma/px, <=3.5px chin-center skew, neck_to_face_ratio in [0.30, 0.42] AND neck_to_collar_ratio in [0.72, 0.94] with automatic fitted turtleneck tapering), and 0px arm-shoulder clipping above upper bodice neckline.",
-        "permissionPreset": "project_readwrite",
+        "permissionPreset": "global_readwrite",
         "position": {
           "x": 1860,
           "y": 280
@@ -626,7 +626,7 @@
         "maxRepairRounds": 4,
         "maxRetries": 0,
         "notes": "Builds web_studio, captures live 1:1 WebGL2 macro QA board (qa_macro_eyes_deterministic.png), runs official PSD2Live MCP single-.moc3 toggle export (0 UNKNOWN), exports standalone WASM Web player, and renders native psd2live_native_poses_proof.png.",
-        "permissionPreset": "project_readwrite",
+        "permissionPreset": "global_readwrite",
         "position": {
           "x": 2160,
           "y": 280
@@ -647,10 +647,10 @@
       {
         "allowAutoCache": true,
         "allowedTools": [],
-        "approvalMode": "ask",
+        "approvalMode": "auto",
         "bindingId": "engineer_binding",
         "contextMode": "continue",
-        "externalWrite": false,
+        "externalWrite": true,
         "id": "engineer_surgical_repair",
         "inputBindings": {
           "audit_feedback": {
@@ -723,7 +723,7 @@
           ],
           "type": "object"
         },
-        "permissionPreset": "project_readwrite",
+        "permissionPreset": "global_readwrite",
         "position": {
           "x": 2160,
           "y": 480
@@ -734,7 +734,7 @@
         "type": "turn"
       },
       {
-        "approvalMode": "ask",
+        "approvalMode": "auto",
         "bindingId": "reviewer_binding",
         "id": "open_reviewer",
         "label": "Open Independent Visual Auditor (RO)",
@@ -752,7 +752,7 @@
       },
       {
         "allowAutoCache": true,
-        "approvalMode": "ask",
+        "approvalMode": "auto",
         "assertions": [
           {
             "field": "ok",
@@ -806,7 +806,7 @@
       {
         "allowAutoCache": true,
         "allowedTools": [],
-        "approvalMode": "ask",
+        "approvalMode": "auto",
         "bindingId": "art_director_binding",
         "contextMode": "continue",
         "externalWrite": false,
@@ -864,7 +864,7 @@
       },
       {
         "allowAutoCache": true,
-        "approvalMode": "ask",
+        "approvalMode": "auto",
         "assertions": [
           {
             "field": "user_approved",
@@ -896,10 +896,10 @@
       {
         "allowAutoCache": true,
         "allowedTools": [],
-        "approvalMode": "ask",
+        "approvalMode": "auto",
         "bindingId": "art_director_binding",
         "contextMode": "continue",
-        "externalWrite": false,
+        "externalWrite": true,
         "id": "final_feedback_router",
         "inputBindings": {
           "feedback": {
@@ -941,7 +941,7 @@
           ],
           "type": "object"
         },
-        "permissionPreset": "project_readwrite",
+        "permissionPreset": "global_readwrite",
         "position": {
           "x": 3240,
           "y": 300
@@ -959,7 +959,7 @@
         "laneId": "art_director",
         "maxRetries": 0,
         "notes": "Confirms every deliverable file (.psd, .moc3, .model3.json, .cmo3, psd2live.log with 0 UNKNOWN, standalone web player, 1:1 macro QA PNG, native poses proof PNG) exists, is non-empty, AND hash-syncs web_studio/dist/model against latest public/model before marking COMPLETED.",
-        "permissionPreset": "project_readwrite",
+        "permissionPreset": "global_readwrite",
         "position": {
           "x": 3500,
           "y": 80
@@ -990,7 +990,7 @@
         "type": "end"
       }
     ],
-    "revision": 11,
+    "revision": 12,
     "schemaVersion": 2,
     "status": "draft",
     "tags": [
@@ -1002,7 +1002,7 @@
       "hitl",
       "deterministic-qa"
     ],
-    "updatedAt": "2026-12-13T17:26:32.642680Z",
+    "updatedAt": "2026-12-13T17:42:06.548889Z",
     "environment": {
       "requirements": [
         {

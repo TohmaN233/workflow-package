@@ -2,7 +2,7 @@
 
 [English](live2d-character-factory-cindy.md) · [下载 Cindy 工作流包](../cindy/live2d-character-factory/live2d-character-factory.caw.json) · [目录清单](../cindy/catalog.json)
 
-面向 **C(indy)AW**（`c-agent-workflow`）的端到端 Live2D 角色生产工作流，以自包含便携格式 `caw.workflow.bundle.v1` 导出（版本 **1.0.9**，工作流修订 **18**，共 **22 个节点**、**28 条边**、**3 条泳道**、内嵌 **21 个工具脚本、补丁与双引擎预览服务文件**）。
+面向 **C(indy)AW**（`c-agent-workflow`）的端到端 Live2D 角色生产工作流，以自包含便携格式 `caw.workflow.bundle.v1` 导出（版本 **2.0.0**，工作流修订 **19**，共 **23 个节点**、**29 条边**、**3 条泳道**、内嵌 **22 个工具脚本、补丁与双引擎预览服务文件**）。
 
 该工作流可将角色设定图转换为 **真 4K（`2880×3840`）** 或 **半身（`1440×1920`）** Live2D Cubism `.moc3` 模型（默认输出单 `.moc3` + 原生 `.exp3.json` 热键开关，`0 UNKNOWN` 图层）、独立 WASM 网页播放器，以及零 SDK 的 WebGL2 交互式预览工作室。
 
@@ -17,8 +17,8 @@
 1. 在 Cindy 中安装并启用 **C(indy)AW**（`c-agent-workflow`）插件。
 2. 下载 [live2d-character-factory.caw.json](../cindy/live2d-character-factory/live2d-character-factory.caw.json)，在 C(indy)AW 编排台选择 **导入工作流**（或调用 `caw_import_workflow`）。[cindy/catalog.json](../cindy/catalog.json) 记录了精确的 `file_sha256`、版本号与依赖项。
 3. 导出时已清空个人模型路由，保留各角色槽位的 `recommendedModelHint`；导入后请在 C(indy)AW 中为 3 个角色绑定本机可用模型（`art_director_binding`、`engineer_binding`、`reviewer_binding`）。泳道 1 需要具备多模态生图能力（如 Nano Banana 3 / 图像生成工具），泳道 3 需要具备多模态看图审计能力。
-4. 在 C(indy)AW 中点击 **检查环境 / 自动安装**（或调用 `caw_check_environment({ workflowId: "live2d-character-factory-v1", autoInstall: true })`）。工具会自动按 SHA-256 校验释放内嵌的 18 个 `live2d-pipeline` 脚本/补丁到 `~/.cindy-caw/toolkits/live2d-pipeline`，以及内嵌的 3 个跨平台双引擎预览门户文件（`open_web_preview.py` + `preview_portal/`）到 `~/.cindy-caw/toolkits/live2d-preview`，安装缺失的 Python 依赖（`pillow`、`numpy`、`scipy`、`psd-tools`，以及可选的 `opencv-python-headless` 用于 SIFT+RANSAC 自动配准），并在 Windows 上通过内置 `scripts/ensure_ffmpeg.py` 自动复用已有 WinGet FFmpeg 或静默安装。`GEMINI_API_KEY` 为**可选项**，仅在用户显式选择 `image_backend=gemini_batch_split` 时使用，默认零配置零额外费用。
-5. 确认本机已安装 **Python 3.10+**、**Node.js 18+**、**Git**、**FFmpeg** 及 **Chrome / Edge / Chromium**（用于无头 WebGL2 1:1 微距 QA）。首次运行 Stage 0（`bootstrap --auto-fetch`）时，会按固定提交 `2b0935d51087` 检出 `Misakago/langcore-live2d-studio`（原生继承 9 轴头部追踪、VBridger 嘴型 + `tongueOut` 与 iPhone 3D 眼部追踪）、清除示例角色素材、严格校验并应用引擎补丁 `patches/web_studio_v6.patch.txt`，并按系统架构下载官方 `tsunehimatoi/psd2live` v3.9.1 便携版。Stage 3 内置 OpenCV SIFT+RANSAC 图层自动配准（`alignment_report.json`）、真透明 RGBA 零色键直通，以及升级后的 8 条确定性像素门禁（新增第 8 条离线后发完整度与下颌亮度检测 `check_rear_hair` + 四联图 `rear_hair_check.png`）。
+4. 在 C(indy)AW 中点击 **检查环境 / 自动安装**（或调用 `caw_check_environment({ workflowId: "live2d-character-factory-v1", autoInstall: true })`）。工具会自动按 SHA-256 校验释放内嵌的 19 个 `live2d-pipeline` 脚本/补丁到 `~/.cindy-caw/toolkits/live2d-pipeline`，以及内嵌的 3 个跨平台双引擎预览门户文件（`open_web_preview.py` + `preview_portal/`）到 `~/.cindy-caw/toolkits/live2d-preview`，安装缺失的 Python 依赖（`pillow`、`numpy`、`scipy`、`psd-tools`，以及可选的 `opencv-python-headless` 用于 SIFT+RANSAC 自动配准），并在 Windows 上通过内置 `scripts/ensure_ffmpeg.py` 自动复用已有 WinGet FFmpeg 或静默安装。`GEMINI_API_KEY` 为**可选项**，仅在用户显式选择 `image_backend=gemini_batch_split` 时使用，默认零配置零额外费用。
+5. 确认本机已安装 **Python 3.10+**、**Node.js 18+**、**Git**、**FFmpeg** 及 **Chrome / Edge / Chromium**（用于无头 WebGL2 1:1 微距 QA）。首次运行 Stage 0（`bootstrap --auto-fetch`）时，会按固定提交 `2b0935d51087` 检出 `Misakago/langcore-live2d-studio`（原生继承 9 轴头部追踪、VBridger 嘴型 + `tongueOut` 与 iPhone 3D 眼部追踪）、清除示例角色素材、严格校验并应用引擎补丁 `patches/web_studio_v6.patch.txt`，并按系统架构下载官方 `tsunehimatoi/psd2live` v3.9.1 便携版。Stage 3 内置 OpenCV SIFT+RANSAC 图层自动配准（`alignment_report.json`）、真透明 RGBA 零色键直通，以及升级后的 12 条确定性像素与 SHA-256 部件锁门禁（新增第 8 条离线后发完整度与下颌亮度检测 `check_rear_hair` + 四联图 `rear_hair_check.png`）。
 
 ## 运行输入
 

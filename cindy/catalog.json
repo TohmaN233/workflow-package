@@ -11,16 +11,16 @@
       "id": "live2d-character-factory-v1",
       "name": "live2d-character-factory",
       "platform": "cindy",
-      "package_version": "1.0.9",
-      "workflow_revision": 18,
+      "package_version": "2.0.0",
+      "workflow_revision": 19,
       "format": "caw.workflow.bundle.v1",
       "path": "cindy/live2d-character-factory/live2d-character-factory.caw.json",
-      "file_sha256": "8c3c1be8bbc1e342faa281fea706108688a466ead1d653d1b5ce6c95992f32c9",
-      "file_bytes": 996227,
-      "node_count": 22,
-      "edge_count": 28,
+      "file_sha256": "dba7744f197608944031f07f6399e657bdb96d45104677f19d2faf0e3c0d5842",
+      "file_bytes": 1157286,
+      "node_count": 23,
+      "edge_count": 29,
       "lane_count": 3,
-      "bundled_asset_count": 21,
+      "bundled_asset_count": 22,
       "license": "AGPL-3.0",
       "upstream_projects": [
         {
@@ -82,7 +82,7 @@
           "GEMINI_API_KEY (only if explicitly choosing image_backend=gemini_batch_split; unset by default)"
         ]
       },
-      "release_notes": "Non-destructive upgrade_existing (--rig-only / --preserve-approved-parts, full lossless backup incl. parts & .4096 atlases & --restore CLI, fixed L327 rear-hair pass check); fixed fair-skin brick sclera, inner-corner lash, hollow blonde brow, rectangular armpit patch, and cel-shaded tongue; upgraded Gate A to 11 rules + 4x detail & Before/After regression boards + strict Stage 5 visual audit; fixed preview_server dist discovery and stale-port auto-restart with real bound preview_url."
+      "release_notes": "Major v2.0.0 Transactional Version Evolution architecture: (1) Authoritative approved_state.json baseline with per-part SHA-256 locks (new scripts/release_manager.py); (2) Zero-touch-live isolated staging sandbox (.upgrade_staging/<id>/) + new stage6_atomic_promote node (archives previous live release completely to releases/v_prev_<ts>/, atomically promotes staging -> live on HITL #2 Approve, writes approved_state.json, 1-command rollback); (3) 12-Rule Gate A adding Rule #12 Locked Part SHA-256 Conservation Check, open U-neck / fur-collar neckline width measurement (no collar squashing), 8-cell 14x detail/cel-tongue/wide-arm/9-axis-head audit board, and Live Approved vs Staging regression board; (4) Zero-reencode <1s PSD2Live snapshot reuse on pure rig_only upgrades when 100% of parts SHA-256 & PSD2Live spec fields match; (5) Dual-Engine Preview Portal [ Live | Staging ] 1-click switcher (/characters_staging/<id>/* + --rev staging)."
     }
   ]
 }

@@ -12,11 +12,11 @@
       "name": "live2d-character-factory",
       "platform": "cindy",
       "package_version": "2.0.5",
-      "workflow_revision": 24,
+      "workflow_revision": 25,
       "format": "caw.workflow.bundle.v1",
       "path": "cindy/live2d-character-factory/live2d-character-factory.caw.json",
-      "file_sha256": "e1e180a86c1a3aa2dd5b926cba073888913f665c2414eaadab7b3257b61b93c2",
-      "file_bytes": 1331476,
+      "file_sha256": "3b36cc6eeb46a4b7cd0ac50bf7e043a98dedbaff55dbcc7de5c3d1d08a6da88f",
+      "file_bytes": 1341474,
       "node_count": 23,
       "edge_count": 29,
       "lane_count": 3,
@@ -82,7 +82,7 @@
           "GEMINI_API_KEY (only if explicitly choosing image_backend=gemini_batch_split; unset by default)"
         ]
       },
-      "release_notes": "v2.0.5 Web Studio physics & cutting engine upgrade + auto dist rebuild on patch upgrade: (1) upgrades patches/web_studio_v6.patch.txt (15 files on pinned 2b0935d) with backHairStyle short-bob crown-locked back-hair physics (eliminates short-hair flailing), height-proportional SKIRT_PLEATED sway scaling for fitted miniskirts, LOWER_BODY leg-to-boot pinning (hipFollow=0 for v>=0.78), and native ParamHeadset toggle + crown-locked headset_top + earcup-anchored headset_cable_R/L physics; (2) upgrades cut_rig_4k.py, qa_macro_deterministic.py, and registry/part_registry.json with backHairStyle emission, premultiplied-RGBA closed-eye/lash extraction without white fringe, sleeveless_halter neck/collarbone/V-chin-shadow & QA band support, minidress_tights blending, headset part cutting & PSD2Live mapping, and interior micro-hole cleanup; (3) upgrades bootstrap.py & caw_gate_runner.py to detect web_studio_v6.patch SHA-256 updates, fast in-place re-patch preserving node_modules, and automatically run npm run build so existing machines immediately refresh web_studio/dist."
+      "release_notes": "v2.0.5 Web Studio physics & cutting engine upgrade + PSD2Live default-on accessory persistence + auto dist rebuild: (1) upgrades patches/web_studio_v6.patch.txt (15 files on pinned 2b0935d) with backHairStyle short-bob crown-locked back-hair physics (eliminates short-hair flailing), height-proportional SKIRT_PLEATED sway scaling for fitted miniskirts, LOWER_BODY leg-to-boot pinning (hipFollow=0 for v>=0.78), and native ParamHeadset toggle + crown-locked headset_top + earcup-anchored headset_cable_R/L physics; (2) upgrades cut_rig_4k.py, qa_macro_deterministic.py, and registry/part_registry.json with backHairStyle emission, premultiplied-RGBA closed-eye/lash extraction without white fringe, sleeveless_halter neck/collarbone/V-chin-shadow & QA band support, minidress_tights blending, headset part cutting & PSD2Live mapping, and interior micro-hole cleanup; (3) upgrades export_psd2live.py to call PSD2Live v3.9.1 MCP parameter_update(default=1.0|0.0) on every toggle variant parameter so exported .moc3/.cmo3/.p2lrt natively wear default-on accessories and keep them across Expression switches, plus injects independent data-param-toggle checkboxes (player.setParameter) into psd2live_web/index.html; (4) upgrades bootstrap.py & caw_gate_runner.py to detect web_studio_v6.patch SHA-256 updates, fast in-place re-patch preserving node_modules, and automatically run npm run build so existing machines immediately refresh web_studio/dist."
     }
   ]
 }

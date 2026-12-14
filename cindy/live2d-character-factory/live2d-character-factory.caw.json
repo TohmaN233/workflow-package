@@ -1,6 +1,6 @@
 {
   "format": "caw.workflow.bundle.v1",
-  "exportedAt": "2026-12-14T00:11:27.706662Z",
+  "exportedAt": "2026-12-14T00:58:06.763734Z",
   "exportedBy": "c-agent-workflow",
   "portableMode": true,
   "workflow": {
@@ -284,7 +284,7 @@
       }
     ],
     "maxTotalSteps": 100,
-    "name": "Live2D Character Factory v6.1 (Upgrade/Retrofit Branch + Loud HITL Alerts + Pinned v6 + SIFT + 8-Rule Gate)",
+    "name": "Live2D Character Factory v6.2 (Native Sidebar Human-Gate + Upgrade Branch + 9-Axis Head + SIFT + 8-Rule Gate)",
     "nodes": [
       {
         "id": "start",
@@ -395,7 +395,7 @@
           "prior_feedback": {
             "default": "",
             "field": "feedback",
-            "nodeId": "hitl_master_approval",
+            "nodeId": "hitl_master_gate",
             "source": "node"
           },
           "reference_images": {
@@ -516,27 +516,32 @@
             "source": "input"
           }
         },
-        "label": "HITL #1: User Approval of Master & Core Expressions Sheet",
+        "label": "HITL #1 Prep: Master & Core Expressions Review Brief + Notify",
         "laneId": "art_director",
         "maxRetries": 4,
         "networkAccess": false,
-        "notes": "Human-in-the-Loop Gate #1: pauses to show user the 4-panel Stage 1 Master + Blink + Open-Mouth + Variant Contact Sheet before generating remaining NB3 parts.",
+        "notes": "Fast read-only review brief builder: packages Stage 1 Master/Blink/Talk/Variant links and sends loud alert to notify_session_id before native human_gate pauses the sidebar task page in needs-interaction state.",
         "observeNativeSubagents": false,
         "outputMode": "json_strict",
         "outputSchema": {
           "properties": {
-            "feedback": {
-              "title": "User Art Feedback (if rejected)",
+            "expression_contact_sheet_path": {
+              "title": "4-Panel Master + Expressions Sheet",
               "type": "string"
             },
-            "user_approved": {
-              "title": "User Approved Master Sheet",
-              "type": "boolean"
+            "master_image_path": {
+              "title": "Master Headshot Path",
+              "type": "string"
+            },
+            "review_brief": {
+              "title": "Concise User Review Checklist",
+              "type": "string"
             }
           },
           "required": [
-            "user_approved",
-            "feedback"
+            "review_brief",
+            "expression_contact_sheet_path",
+            "master_image_path"
           ],
           "type": "object"
         },
@@ -545,41 +550,28 @@
           "x": 820,
           "y": 80
         },
-        "stepPrompt": "HUMAN CHECKPOINT #1 (Master & Core Expressions Approval).\nNOTIFY-BEFORE-ASK PROTOCOL (MANDATORY — prevents silent hidden-thread waiting!):\n1. IMMEDIATELY call `cindy_helper` `call_tool({ name: \"notify_current_turn\" })` so this HITL thread triggers normal desktop notification, unread green dot, and inbox pending badge (never silent).\n2. If `{{notify_session_id}}` is non-empty:\n   - Best-effort resolve this HITL thread's clickable `sessionUrl` via `cindy_helper` `call_tool({ name: \"list_sessions\", args: { limit: 5 } })`.\n   - Call `cindy_helper` `call_tool({ name: \"send_to_session\", args: { target_session_id: \"{{notify_session_id}}\", silent: false, message: \"⚠️ [Live2D 工作流 · 等待你确认 HITL #1 主图与表情联系表]\\n- 4合1 审批图: {{expression_contact_sheet_path}}\\n- 主立绘: {{master_image_path}}\\n- 构图与形态: {{resolved_scope}} / {{variants_summary}}\\n- 请点击直达审批卡片: [打开 HITL #1 审批会话](<resolved_sessionUrl_or_CAW侧栏任务页>)\\n（仅提醒通知：请直接将上述链接与预览路径转达给用户，不要替用户代答审批或干预工作流。）\" } })`.\n\nThen present the Stage 1 Master & Core Expressions Contact Sheet ({{expression_contact_sheet_path}} — showing Default Neutral, Closed Eyes Blink, Open Mouth Talk, and Variant preview), base Master path ({{master_image_path}}), resolved framing scope ({{resolved_scope}}), toggleable variants ({{variants_summary}}), and summary ({{visual_summary}}) to the user using an interactive confirmation card (AskUserQuestion).\nAsk the user to either:\n- Approve the Master + Blink + Open-Mouth expression targets so Stage 2 builds all parts locked 1:1 to these approved visuals, OR\n- Provide specific adjustments to face, blink, open mouth, or proportions to refine Stage 1 first.\nCRITICAL ANTI-STALL RULE: NEVER end your turn with plain text alone! If the user asks a clarifying question before deciding, answer concisely and IMMEDIATELY invoke AskUserQuestion again in the same turn to collect their final decision. Once the user explicitly approves or rejects, end that exact turn with the required fenced ```json block so the workflow routes cleanly without failing.",
-        "systemInstructions": "Always wake notifications BEFORE AskUserQuestion via cindy_helper notify_current_turn (and send_to_session to notify_session_id when non-empty). Always include clickable file:/// path and concise visual summary. Never end a HITL turn without either calling AskUserQuestion to stay interactive OR returning the strict JSON verdict after an explicit user decision.",
-        "timeoutSec": 3600,
+        "stepPrompt": "Prepare HITL #1 Master & Core Expressions Review Brief (DO NOT call AskUserQuestion — the immediately following native human_gate `hitl_master_gate` will pause the workflow, flip the visible Cindy sidebar task page to `needs-interaction` + unread alert, and display Approve / Reject+Feedback buttons directly!).\n\n1. If `{{notify_session_id}}` is non-empty, immediately call `cindy_helper` `call_tool({ name: \"send_to_session\", args: { target_session_id: \"{{notify_session_id}}\", silent: false, message: \"⚠️ [Live2D 工作流 · 请在侧栏任务页确认 HITL #1 主图与表情表]\\n- 4合1 审批图: {{expression_contact_sheet_path}}\\n- 主立绘: {{master_image_path}}\\n- 构图与形态: {{resolved_scope}} / {{variants_summary}}\\n- 请直接点击左侧栏本工作流任务页（已亮起「等待人工确认」状态），在顶部点击「批准通过」或填写修改意见后点「拒绝 / 返修」。\\n（仅提醒通知：请直接转达给用户，不要替用户代答或干预工作流。）\" } })`.\n2. Immediately return strict JSON containing `review_brief`, `expression_contact_sheet_path` (`{{expression_contact_sheet_path}}`), and `master_image_path` (`{{master_image_path}}`) so execution enters native `hitl_master_gate` right away.",
+        "systemInstructions": "Do NOT call AskUserQuestion in this hidden lane! Native human_gate (hitl_master_gate) immediately follows and renders Approve / Reject+Feedback directly on the visible Cindy sidebar task page with needs-interaction status. Your job is solely to notify notify_session_id (if non-empty) and return the concise review brief JSON quickly.",
+        "timeoutSec": 180,
         "type": "turn"
       },
       {
         "allowAutoCache": true,
         "approvalMode": "auto",
-        "assertions": [
-          {
-            "field": "user_approved",
-            "id": "master_ok",
-            "op": "eq",
-            "value": true
-          }
-        ],
-        "bindingId": "",
-        "contextMode": "fresh",
-        "criteriaPrompt": "Check user_approved == true.",
         "id": "hitl_master_gate",
-        "label": "Gate: Master Sheet Approved?",
+        "label": "HITL #1: Confirm Master & Core Expressions Sheet",
         "laneId": "art_director",
         "maxRepairRounds": 8,
-        "notes": "Routes approved master to Stage 2 NB3 decomposition, or loops back to Stage 1 with user feedback.",
-        "ownerLaneId": "art_director",
+        "notes": "Native CAW human_gate: flips visible Cindy sidebar task page to needs-interaction + unread badge and renders Approve / Reject+Feedback buttons directly on the task page.",
         "permissionPreset": "project_readonly",
         "position": {
           "x": 1080,
           "y": 80
         },
-        "targetField": "",
-        "targetNodeId": "hitl_master_approval",
         "timeoutSec": 60,
-        "type": "verify",
-        "verifyMode": "deterministic"
+        "type": "human_gate",
+        "prompt": "请检查 Stage 1 主图与 4 合 1 表情联系表（默认 / 闭眼 / 开口 / 变体预览）。点击「批准通过」进入 Stage 2 部件拆分；如需微调脸型、闭眼线、口型或比例，请在下方输入具体意见后点击「拒绝 / 返修」。",
+        "reviewNodeId": "hitl_master_approval"
       },
       {
         "allowAutoCache": true,
@@ -763,8 +755,8 @@
           },
           "repair_route": {
             "default": "",
-            "field": "repair_route",
-            "nodeId": "hitl_final_approval",
+            "field": "actions_taken",
+            "nodeId": "final_feedback_router",
             "source": "node"
           },
           "router_handoff": {
@@ -776,7 +768,7 @@
           "user_feedback": {
             "default": "",
             "field": "feedback",
-            "nodeId": "hitl_final_approval",
+            "nodeId": "hitl_final_gate",
             "source": "node"
           },
           "workspace_dir": {
@@ -870,7 +862,7 @@
           "user_feedback": {
             "default": "",
             "field": "feedback",
-            "nodeId": "hitl_final_approval",
+            "nodeId": "hitl_final_gate",
             "source": "node"
           },
           "workspace_dir": {
@@ -947,32 +939,32 @@
             "source": "node"
           }
         },
-        "label": "HITL #2: User Final Acceptance or Loopback Repair",
+        "label": "HITL #2 Prep: Final Preview Links, Upgrade Diff & Notify",
         "laneId": "art_director",
         "maxRetries": 4,
         "networkAccess": false,
-        "notes": "Human-in-the-Loop Gate #2: presents verified 1:1 macro sheet, native single-.moc3 toggle proof, .moc3/PSD paths, and Web preview to user. Only marks complete on explicit user OK; otherwise routes cleanly back to repair!",
+        "notes": "Fast read-only final acceptance brief: ensures preview URLs + Before/After upgrade paths are ready, sends loud alert to notify_session_id, and immediately enters native human_gate (hitl_final_gate) so the sidebar task page lights up needs-interaction.",
         "observeNativeSubagents": false,
         "outputMode": "json_strict",
         "outputSchema": {
           "properties": {
-            "feedback": {
-              "title": "User Feedback for Repair (if not approved)",
+            "character_id": {
+              "title": "Character ID",
               "type": "string"
             },
-            "repair_route": {
-              "title": "none | art_fix | cut_fix | rig_fix",
+            "preview_url": {
+              "title": "Dual-Engine Live Preview URL",
               "type": "string"
             },
-            "user_approved": {
-              "title": "User Explicitly Approved Final Delivery",
-              "type": "boolean"
+            "review_brief": {
+              "title": "Concise Final Acceptance & Before/After Summary",
+              "type": "string"
             }
           },
           "required": [
-            "user_approved",
-            "feedback",
-            "repair_route"
+            "character_id",
+            "preview_url",
+            "review_brief"
           ],
           "type": "object"
         },
@@ -981,41 +973,28 @@
           "x": 2980,
           "y": 80
         },
-        "stepPrompt": "HUMAN CHECKPOINT #2 (Final Acceptance — Mode: {{run_mode}}).\nThe Independent Visual Auditor passed the model ({{audit_summary}}).\nUpgrade Summary (empty on new_build): {{upgrade_summary}} | Backup Snapshot: {{backup_dir}}\n\nBEFORE invoking AskUserQuestion:\n1. Read {{workspace_dir}}/character_spec.json to get `character_id`.\n2. NOTIFY-BEFORE-ASK PROTOCOL (MANDATORY — prevents silent hidden-thread waiting!):\n   - IMMEDIATELY call `cindy_helper` `call_tool({ name: \"notify_current_turn\" })` so this HITL thread triggers desktop notification, unread green dot, and inbox pending badge (never silent).\n   - If `{{notify_session_id}}` is non-empty:\n     * Best-effort resolve this HITL thread's clickable `sessionUrl` via `cindy_helper` `call_tool({ name: \"list_sessions\", args: { limit: 5 } })`.\n     * Call `cindy_helper` `call_tool({ name: \"send_to_session\", args: { target_session_id: \"{{notify_session_id}}\", silent: false, message: \"⚠️ [Live2D 工作流 · 等待你确认 HITL #2 成品验收（{{run_mode}}）]\\n- 双引擎预览页: http://127.0.0.1:8765/web_preview_portal/?char=<character_id>\\n- 1:1 微距质检图: {{workspace_dir}}/deliverables/qa_macro_eyes_deterministic.png\\n- PSD2Live 原生姿态证明: {{workspace_dir}}/deliverables/psd2live_native_poses_proof.png\\n- 后发连续性检查图: {{workspace_dir}}/deliverables/rear_hair_check.png\\n- 升级前备份目录（如有）: {{backup_dir}}\\n- 请点击直达审批卡片: [打开 HITL #2 审批会话](<resolved_sessionUrl_or_CAW侧栏任务页>)\\n（仅提醒通知：请直接将上述链接与预览信息转达给用户，不要替用户代答审批或干预工作流。）\" } })`.\n3. Present BOTH clickable live preview URLs AND clickable file:/// paths:\n   - Multi-Character Dual-Engine Hub (synced left WebGL2 + right PSD2Live Web): http://127.0.0.1:8765/web_preview_portal/?char=<character_id> (launch via `{{env.python}} \"{{env.open_web_preview}}\" --workspace \"{{workspace_dir}}\" --background` if `.py`, or run `{{env.open_web_preview}}` directly if `.cmd`)\n   - Direct WebGL2 Studio URL: http://127.0.0.1:8765/web_studio/dist/?model=/characters/<character_id>/public/model\n   - Direct PSD2Live Web URL: http://127.0.0.1:8765/characters/<character_id>/psd2live_web/\n   - 1:1 Macro QA Board: {{workspace_dir}}/deliverables/qa_macro_eyes_deterministic.png\n   - Native Single-MOC3 Toggle & Pose Proof: {{workspace_dir}}/deliverables/psd2live_native_poses_proof.png\n   - Rear-Hair Continuity Audit: {{workspace_dir}}/deliverables/rear_hair_check.png\n   - Unified .moc3 + native .exp3.json toggle switches: {{workspace_dir}}/export_model/\n   - Layered PSD: {{workspace_dir}}/deliverables/\n   - If `{{run_mode}}` is `upgrade_existing` or `surgical_fix` (or `{{backup_dir}}` is non-empty): explicitly highlight **Before (`{{backup_dir}}/deliverables/`) vs After (`{{workspace_dir}}/deliverables/`)** improvements and confirm untouched parts remained faithful!\n\nAsk the user via interactive confirmation card (AskUserQuestion) whether they explicitly approve completion ('OK') OR want any further refinement.\nCRITICAL ANTI-STALL RULE: NEVER finish your turn with plain text alone! If the user asks a question or requests a link before deciding, answer concisely and IMMEDIATELY invoke AskUserQuestion again in the same turn so the workflow stays alive. Once you receive explicit approval or rejection with feedback, end that turn with the strict fenced ```json block (preserving EVERY user defect and any uploaded screenshot path verbatim inside feedback) and classify repair_route precisely as:\n- 'none' (approved)\n- 'art_fix' (requires regenerating 1+ part sheets)\n- 'cut_fix' (requires adjusting cutting masks/ROIs/placement or WebGL2/cut code)\n- 'rig_fix' (requires tuning PSD2Live rig_preset / expressions / WebGL2 deformers).",
-        "systemInstructions": "Never self-approve HITL #2. Always wake notifications BEFORE AskUserQuestion via cindy_helper notify_current_turn (and send_to_session to notify_session_id when non-empty). When run_mode is upgrade_existing or surgical_fix, present clear Before (backup_dir) vs After upgrade comparison. Never end a turn without either calling AskUserQuestion OR returning the strict JSON verdict after explicit user confirmation/rejection.",
-        "timeoutSec": 3600,
+        "stepPrompt": "Prepare HITL #2 Final Acceptance Brief (Mode: {{run_mode}} — DO NOT call AskUserQuestion! The immediately following native human_gate `hitl_final_gate` will pause the workflow, flip the visible Cindy sidebar task page to `needs-interaction` + unread badge, and show Approve / Reject+Feedback buttons directly!).\n\nAudit Summary: {{audit_summary}}\nUpgrade Summary (empty on new_build): {{upgrade_summary}} | Backup Snapshot: {{backup_dir}}\n\nTasks (complete in <20s):\n1. Read {{workspace_dir}}/character_spec.json to get `character_id`.\n2. Compose the live preview URLs & deliverable paths:\n   - Dual-Engine Hub: `http://127.0.0.1:8765/web_preview_portal/?char=<character_id>` (if not running, launch via `{{env.python}} \"{{env.open_web_preview}}\" --workspace \"{{workspace_dir}}\" --background` or `{{env.open_web_preview}}`)\n   - 1:1 Macro QA Board: `{{workspace_dir}}/deliverables/qa_macro_eyes_deterministic.png`\n   - Native Single-MOC3 Proof: `{{workspace_dir}}/deliverables/psd2live_native_poses_proof.png`\n   - Rear-Hair Audit: `{{workspace_dir}}/deliverables/rear_hair_check.png`\n   - Unified `.moc3` & `.exp3.json`: `{{workspace_dir}}/export_model/`\n   - Layered PSD: `{{workspace_dir}}/deliverables/`\n   - Before/After Backup (if `{{backup_dir}}` non-empty): `{{backup_dir}}/deliverables/`\n3. If `{{notify_session_id}}` is non-empty, immediately call `cindy_helper` `call_tool({ name: \"send_to_session\", args: { target_session_id: \"{{notify_session_id}}\", silent: false, message: \"⚠️ [Live2D 工作流 · 请在侧栏任务页确认 HITL #2 成品验收（<character_id> · {{run_mode}}）]\\n- 双引擎预览页: http://127.0.0.1:8765/web_preview_portal/?char=<character_id>\\n- 1:1 微距质检图: {{workspace_dir}}/deliverables/qa_macro_eyes_deterministic.png\\n- PSD2Live 原生姿态证明: {{workspace_dir}}/deliverables/psd2live_native_poses_proof.png\\n- 后发连续性检查图: {{workspace_dir}}/deliverables/rear_hair_check.png\\n- 升级前备份目录（如有）: {{backup_dir}}\\n- 请直接点击左侧栏本工作流任务页（已亮起「等待人工确认」状态），在顶部点击「批准通过」或输入修改意见后点击「拒绝 / 返修」。\\n（仅提醒通知：请直接转达给用户，不要替用户代答或干预工作流。）\" } })`.\n4. Immediately return strict JSON (`character_id`, `preview_url`, `review_brief`) so execution enters native `hitl_final_gate` right away.",
+        "systemInstructions": "Do NOT call AskUserQuestion in this hidden lane! Native human_gate (hitl_final_gate) immediately follows and flips the visible Cindy sidebar task page to needs-interaction + unread badge with Approve / Reject+Feedback buttons. Your job is strictly to read character_id, send the loud preview alert to notify_session_id (if non-empty), and immediately return the structured review brief JSON.",
+        "timeoutSec": 180,
         "type": "turn"
       },
       {
         "allowAutoCache": true,
         "approvalMode": "auto",
-        "assertions": [
-          {
-            "field": "user_approved",
-            "id": "final_ok",
-            "op": "eq",
-            "value": true
-          }
-        ],
-        "bindingId": "",
-        "contextMode": "fresh",
-        "criteriaPrompt": "Check user_approved == true.",
         "id": "hitl_final_gate",
-        "label": "Gate: User Final OK?",
+        "label": "HITL #2: Final Acceptance (Approve or Request Revision)",
         "laneId": "art_director",
         "maxRepairRounds": 8,
-        "notes": "Marks complete only when user_approved==true; otherwise triggers final_feedback_router loopback.",
-        "ownerLaneId": "art_director",
+        "notes": "Native CAW human_gate: flips visible Cindy sidebar task page to needs-interaction + unread badge and renders Approve / Reject+Feedback buttons directly on the task page.",
         "permissionPreset": "project_readonly",
         "position": {
           "x": 3240,
           "y": 80
         },
-        "targetField": "",
-        "targetNodeId": "hitl_final_approval",
         "timeoutSec": 60,
-        "type": "verify",
-        "verifyMode": "deterministic"
+        "type": "human_gate",
+        "prompt": "Stage 5 独立视觉审计已全部通过！请在双引擎预览页及 deliverables/ 质检图（1:1 微距图、PSD2Live 原生姿态图、后发检查图）验收确认。点击「批准通过」完成交付；如需修改，请在下方输入具体缺陷或修改要求（可附截图路径，并说明偏原画/切图/绑骨）后点击「拒绝 / 返修」。",
+        "reviewNodeId": "hitl_final_approval"
       },
       {
         "allowAutoCache": true,
@@ -1027,13 +1006,9 @@
         "id": "final_feedback_router",
         "inputBindings": {
           "feedback": {
+            "default": "",
             "field": "feedback",
-            "nodeId": "hitl_final_approval",
-            "source": "node"
-          },
-          "repair_route": {
-            "field": "repair_route",
-            "nodeId": "hitl_final_approval",
+            "nodeId": "hitl_final_gate",
             "source": "node"
           },
           "workspace_dir": {
@@ -1070,7 +1045,7 @@
           "x": 3240,
           "y": 300
         },
-        "stepPrompt": "Execute targeted loopback triage & cross-lane handoff from HITL #2 User Feedback.\nWORKSPACE: {{workspace_dir}}\nREPAIR ROUTE: {{repair_route}}\nUSER FEEDBACK: {{feedback}}\n\n1. Persist the exact user feedback, repair_route, and any referenced image paths to {{workspace_dir}}/work/latest_user_feedback.json so Lane 2 (Engineer) and Lane 3 (Visual Auditor) share the exact same ground truth.\n2. If repair_route == 'art_fix': regenerate ONLY the specific affected part sheet(s) using the character_spec.json image_backend (default built-in image-generator) anchored to the approved Master Sheet, visually verify via read_file, and update character_spec.json.\n3. If repair_route == 'cut_fix' or 'rig_fix': prepare any needed A/B reference notes and write a crystal-clear, actionable checklist in handoff_to_engineer so Lane 2 (Pipeline Engineer, global_readwrite) immediately executes the cut_rig_4k.py / character_spec.json / webglRenderer.ts / rig_preset surgical fix and runs Stage 3-5 re-verification.\nNever disturb already-approved parts. Return strict JSON.",
+        "stepPrompt": "Execute targeted loopback triage & cross-lane handoff from HITL #2 User Feedback (`hitl_final_gate`).\nWORKSPACE: {{workspace_dir}}\nUSER FEEDBACK: {{feedback}}\n\n1. Classify `repair_route` precisely from USER FEEDBACK:\n   - `art_fix`: requires regenerating 1+ part sheets\n   - `cut_fix`: requires adjusting cutting masks/ROIs/placement or WebGL2/cut code\n   - `rig_fix`: requires tuning PSD2Live rig_preset / expressions / WebGL2 deformers\n2. Persist the exact user feedback, classified `repair_route`, and any referenced image paths to {{workspace_dir}}/work/latest_user_feedback.json so Lane 2 (Engineer) and Lane 3 (Visual Auditor) share the exact same ground truth.\n3. If `repair_route == 'art_fix'`: regenerate ONLY the specific affected part sheet(s) using the character_spec.json `image_backend` (default built-in image-generator) anchored to the approved Master Sheet, visually verify via read_file, and update character_spec.json.\n4. If `repair_route == 'cut_fix'` or `'rig_fix'`: prepare any needed A/B reference notes and write a crystal-clear, actionable checklist in `handoff_to_engineer` so Lane 2 (Pipeline Engineer, global_readwrite) immediately executes the cut_rig_4k.py / character_spec.json / webglRenderer.ts / rig_preset surgical fix and runs Stage 3-5 re-verification.\nNever disturb already-approved parts. Return strict JSON.",
         "systemInstructions": "Always write latest_user_feedback.json and produce an unambiguous handoff_to_engineer payload for Lane 2.",
         "timeoutSec": 1200,
         "type": "turn"
@@ -1357,7 +1332,7 @@
         "type": "turn"
       }
     ],
-    "revision": 15,
+    "revision": 16,
     "schemaVersion": 2,
     "status": "draft",
     "tags": [
@@ -1369,7 +1344,7 @@
       "hitl",
       "deterministic-qa"
     ],
-    "updatedAt": "2026-12-14T00:11:27.706662Z",
+    "updatedAt": "2026-12-14T00:58:06.763734Z",
     "environment": {
       "requirements": [
         {

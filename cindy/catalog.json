@@ -11,12 +11,12 @@
       "id": "live2d-character-factory-v1",
       "name": "live2d-character-factory",
       "platform": "cindy",
-      "package_version": "2.0.3",
-      "workflow_revision": 22,
+      "package_version": "2.0.4",
+      "workflow_revision": 23,
       "format": "caw.workflow.bundle.v1",
       "path": "cindy/live2d-character-factory/live2d-character-factory.caw.json",
-      "file_sha256": "3f971d2f6d9af76af2ab473a3f5d47ac6b6b4b81509a41beedc01d80304a7738",
-      "file_bytes": 1252694,
+      "file_sha256": "ef33b71f15faa310e7af44cd568ac55ab3d6e66d367980008cad4bc562f3c3e3",
+      "file_bytes": 1272382,
       "node_count": 23,
       "edge_count": 29,
       "lane_count": 3,
@@ -82,7 +82,7 @@
           "GEMINI_API_KEY (only if explicitly choosing image_backend=gemini_batch_split; unset by default)"
         ]
       },
-      "release_notes": "v2.0.3 polish: (1) web_studio_v6.patch dynamically replaces topbar character name & avatar (plus document title, HoloCard, RegionFeedback, MiniStage/PetStage badges, and SpeechPanel TTS sample) with the currently loaded generated character instead of upstream demo placeholder, hiding the stripped demo character switcher to prevent 404s & dual-engine desync; (2) cut_rig_4k.py automatically composites a face-centered 512x512 transparent RGBA public/model/avatar.png (honoring clipBy masks & neutral pose) in both fresh cut and --rig-only modes and declares avatar in rig.json; (3) preview_portal/preview_server.py prioritizes public/model/avatar.png and passes name & avatar into Web Studio URLs for instant zero-flash topbar rendering."
+      "release_notes": "v2.0.4 zero-custody optional Gemini batch split & Windows env fixes: (1) replaces env_var requirement gemini_api_key with zero-custody kind=file requirement gemini_env_file (optional: true) + start input gemini_env_file so users configure their private local .env path once and CAW remembers only the path (never reading/storing key plaintext, auto-stripped on export); (2) upgrades run_gemini_batch_split.py with 3-tier pure-in-memory key loading (--env-file/--api-key-file ignoring unexpanded {{...}} tokens -> process GEMINI_API_KEY -> Windows read-only HKCU/HKLM registry fallback so Windows stripped subprocesses work without restarting Cindy), secret output redaction, and full CLI alignment (--image/--master, --env-file/--api-key-file, --resolution, --auto-fetch); (3) aligns stage2_nb3_parts command to pass --env-file \"{{env.gemini_env_file}}\" with graceful exit-code-2 fallback to builtin_chroma."
     }
   ]
 }

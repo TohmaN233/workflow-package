@@ -11,12 +11,12 @@
       "id": "live2d-character-factory-v1",
       "name": "live2d-character-factory",
       "platform": "cindy",
-      "package_version": "2.0.4",
-      "workflow_revision": 23,
+      "package_version": "2.0.5",
+      "workflow_revision": 24,
       "format": "caw.workflow.bundle.v1",
       "path": "cindy/live2d-character-factory/live2d-character-factory.caw.json",
-      "file_sha256": "ef33b71f15faa310e7af44cd568ac55ab3d6e66d367980008cad4bc562f3c3e3",
-      "file_bytes": 1272382,
+      "file_sha256": "e1e180a86c1a3aa2dd5b926cba073888913f665c2414eaadab7b3257b61b93c2",
+      "file_bytes": 1331476,
       "node_count": 23,
       "edge_count": 29,
       "lane_count": 3,
@@ -82,7 +82,7 @@
           "GEMINI_API_KEY (only if explicitly choosing image_backend=gemini_batch_split; unset by default)"
         ]
       },
-      "release_notes": "v2.0.4 zero-custody optional Gemini batch split & Windows env fixes: (1) replaces env_var requirement gemini_api_key with zero-custody kind=file requirement gemini_env_file (optional: true) + start input gemini_env_file so users configure their private local .env path once and CAW remembers only the path (never reading/storing key plaintext, auto-stripped on export); (2) upgrades run_gemini_batch_split.py with 3-tier pure-in-memory key loading (--env-file/--api-key-file ignoring unexpanded {{...}} tokens -> process GEMINI_API_KEY -> Windows read-only HKCU/HKLM registry fallback so Windows stripped subprocesses work without restarting Cindy), secret output redaction, and full CLI alignment (--image/--master, --env-file/--api-key-file, --resolution, --auto-fetch); (3) aligns stage2_nb3_parts command to pass --env-file \"{{env.gemini_env_file}}\" with graceful exit-code-2 fallback to builtin_chroma."
+      "release_notes": "v2.0.5 Web Studio physics & cutting engine upgrade + auto dist rebuild on patch upgrade: (1) upgrades patches/web_studio_v6.patch.txt (15 files on pinned 2b0935d) with backHairStyle short-bob crown-locked back-hair physics (eliminates short-hair flailing), height-proportional SKIRT_PLEATED sway scaling for fitted miniskirts, LOWER_BODY leg-to-boot pinning (hipFollow=0 for v>=0.78), and native ParamHeadset toggle + crown-locked headset_top + earcup-anchored headset_cable_R/L physics; (2) upgrades cut_rig_4k.py, qa_macro_deterministic.py, and registry/part_registry.json with backHairStyle emission, premultiplied-RGBA closed-eye/lash extraction without white fringe, sleeveless_halter neck/collarbone/V-chin-shadow & QA band support, minidress_tights blending, headset part cutting & PSD2Live mapping, and interior micro-hole cleanup; (3) upgrades bootstrap.py & caw_gate_runner.py to detect web_studio_v6.patch SHA-256 updates, fast in-place re-patch preserving node_modules, and automatically run npm run build so existing machines immediately refresh web_studio/dist."
     }
   ]
 }

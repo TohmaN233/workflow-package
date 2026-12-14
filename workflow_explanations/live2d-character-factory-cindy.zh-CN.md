@@ -2,7 +2,7 @@
 
 [English](live2d-character-factory-cindy.md) · [下载 Cindy 工作流包](../cindy/live2d-character-factory/live2d-character-factory.caw.json) · [目录清单](../cindy/catalog.json)
 
-面向 **C(indy)AW**（`c-agent-workflow`）的端到端 Live2D 角色生产工作流，以自包含便携格式 `caw.workflow.bundle.v1` 导出（版本 **1.0.8**，工作流修订 **17**，共 **22 个节点**、**28 条边**、**3 条泳道**、内嵌 **21 个工具脚本、补丁与双引擎预览服务文件**）。
+面向 **C(indy)AW**（`c-agent-workflow`）的端到端 Live2D 角色生产工作流，以自包含便携格式 `caw.workflow.bundle.v1` 导出（版本 **1.0.9**，工作流修订 **18**，共 **22 个节点**、**28 条边**、**3 条泳道**、内嵌 **21 个工具脚本、补丁与双引擎预览服务文件**）。
 
 该工作流可将角色设定图转换为 **真 4K（`2880×3840`）** 或 **半身（`1440×1920`）** Live2D Cubism `.moc3` 模型（默认输出单 `.moc3` + 原生 `.exp3.json` 热键开关，`0 UNKNOWN` 图层）、独立 WASM 网页播放器，以及零 SDK 的 WebGL2 交互式预览工作室。
 

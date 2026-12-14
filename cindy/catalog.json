@@ -11,12 +11,12 @@
       "id": "live2d-character-factory-v1",
       "name": "live2d-character-factory",
       "platform": "cindy",
-      "package_version": "1.0.8",
-      "workflow_revision": 17,
+      "package_version": "1.0.9",
+      "workflow_revision": 18,
       "format": "caw.workflow.bundle.v1",
       "path": "cindy/live2d-character-factory/live2d-character-factory.caw.json",
-      "file_sha256": "e80d6eb134b1c079fc1a7d2665a33ebd0a7e6c9450dc31617c7c81a6ed31d48c",
-      "file_bytes": 888247,
+      "file_sha256": "8c3c1be8bbc1e342faa281fea706108688a466ead1d653d1b5ce6c95992f32c9",
+      "file_bytes": 996227,
       "node_count": 22,
       "edge_count": 28,
       "lane_count": 3,
@@ -82,7 +82,7 @@
           "GEMINI_API_KEY (only if explicitly choosing image_backend=gemini_batch_split; unset by default)"
         ]
       },
-      "release_notes": "Added updateSource for C(indy)AW v1.1.2+ auto-update checks and 1-click SHA-256-verified lossless updates; added dynamic preview links directly in native human_gate banners."
+      "release_notes": "Non-destructive upgrade_existing (--rig-only / --preserve-approved-parts, full lossless backup incl. parts & .4096 atlases & --restore CLI, fixed L327 rear-hair pass check); fixed fair-skin brick sclera, inner-corner lash, hollow blonde brow, rectangular armpit patch, and cel-shaded tongue; upgraded Gate A to 11 rules + 4x detail & Before/After regression boards + strict Stage 5 visual audit; fixed preview_server dist discovery and stale-port auto-restart with real bound preview_url."
     }
   ]
 }

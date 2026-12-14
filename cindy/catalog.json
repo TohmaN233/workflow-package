@@ -11,12 +11,12 @@
       "id": "live2d-character-factory-v1",
       "name": "live2d-character-factory",
       "platform": "cindy",
-      "package_version": "2.0.0",
-      "workflow_revision": 19,
+      "package_version": "2.0.1",
+      "workflow_revision": 20,
       "format": "caw.workflow.bundle.v1",
       "path": "cindy/live2d-character-factory/live2d-character-factory.caw.json",
-      "file_sha256": "dba7744f197608944031f07f6399e657bdb96d45104677f19d2faf0e3c0d5842",
-      "file_bytes": 1157286,
+      "file_sha256": "2ac773ab901164bd00d5dafd6173507fc090d28520c47695d7fb8b72c17cf35d",
+      "file_bytes": 1191678,
       "node_count": 23,
       "edge_count": 29,
       "lane_count": 3,
@@ -82,7 +82,7 @@
           "GEMINI_API_KEY (only if explicitly choosing image_backend=gemini_batch_split; unset by default)"
         ]
       },
-      "release_notes": "Major v2.0.0 Transactional Version Evolution architecture: (1) Authoritative approved_state.json baseline with per-part SHA-256 locks (new scripts/release_manager.py); (2) Zero-touch-live isolated staging sandbox (.upgrade_staging/<id>/) + new stage6_atomic_promote node (archives previous live release completely to releases/v_prev_<ts>/, atomically promotes staging -> live on HITL #2 Approve, writes approved_state.json, 1-command rollback); (3) 12-Rule Gate A adding Rule #12 Locked Part SHA-256 Conservation Check, open U-neck / fur-collar neckline width measurement (no collar squashing), 8-cell 14x detail/cel-tongue/wide-arm/9-axis-head audit board, and Live Approved vs Staging regression board; (4) Zero-reencode <1s PSD2Live snapshot reuse on pure rig_only upgrades when 100% of parts SHA-256 & PSD2Live spec fields match; (5) Dual-Engine Preview Portal [ Live | Staging ] 1-click switcher (/characters_staging/<id>/* + --rev staging)."
+      "release_notes": "v2.0.1 fixes from real-machine v2.0.0 runs: (1) web_studio_v6.patch adds opaqueBangs support (ParsedRigManifest + parseRig + !manifest.opaqueBangs guard on Anime Pass 2 over-bangs ghost eyes/brows, preserving forehead bangs shadow); (2) cut_rig_4k.py adds open-coat + trousers separation (lower_style=trousers_under_open_coat strips center trousers from dress_skirt so skirt physics never detaches trousers from boots or reveals ghost double legs, extends leg_R/L behind bodice with 14px crotch overlap, fades body_inner at bodice hem, adds trousers_over_boots z-order) plus full compat fields (hairless_expr_alt, back_hair_behind_cape, opaque_bangs, bodice_style); (3) qa_macro_deterministic.py replaces fixed sleep with deterministic 3-requestAnimationFrame render barriers and upgrades qa_detail_brows_eyes_arms.png to a 12-cell (3x4) board adding lower-body sway captures enforced by Stage 5."
     }
   ]
 }

@@ -2,7 +2,7 @@
 
 [中文](live2d-character-factory-cindy.zh-CN.md) · [Download Cindy bundle](../cindy/live2d-character-factory/live2d-character-factory.caw.json) · [Catalog](../cindy/catalog.json)
 
-End-to-end Live2D character production workflow for **C(indy)AW** (`c-agent-workflow`), exported as a self-contained portable `caw.workflow.bundle.v1` package (**2.0.0**, workflow revision **19**, **23 nodes**, **29 edges**, **3 lanes**, **22 bundled toolkit & preview files**).
+End-to-end Live2D character production workflow for **C(indy)AW** (`c-agent-workflow`), exported as a self-contained portable `caw.workflow.bundle.v1` package (**2.0.1**, workflow revision **20**, **23 nodes**, **29 edges**, **3 lanes**, **22 bundled toolkit & preview files**).
 
 It converts character reference art into a **True-4K (`2880×3840`)** or **Bust (`1440×1920`)** Live2D Cubism `.moc3` model (default: a single unified `.moc3` with native `.exp3.json` toggle expressions and `0 UNKNOWN` layers), standalone WASM Web player, and a zero-SDK WebGL2 interactive Studio.
 

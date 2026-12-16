@@ -1,35 +1,46 @@
-# Live2D Character Factory for Cindy
+# Live2D Character Factory 3.4.0 for Cindy
 
-[中文](live2d-character-factory-cindy.zh-CN.md) · [Download Cindy bundle](../cindy/live2d-character-factory/live2d-character-factory.caw.json) · [Catalog](../cindy/catalog.json)
+[中文](live2d-character-factory-cindy.zh-CN.md) · [Workflow bundle](../cindy/live2d-character-factory/live2d-character-factory.caw.json) · [Version and SHA-256](../cindy/catalog.json)
 
-End-to-end Live2D character production workflow for **C(indy)AW** (`c-agent-workflow`), exported as a self-contained portable `caw.workflow.bundle.v1` package (**2.0.5**, workflow revision **25**, **23 nodes**, **29 edges**, **3 lanes**, **22 bundled toolkit & preview files**).
+Build a 4K full-body or bust model from character artwork, or add expressions and arm motions to an existing model. Version 3.4.0 ships CAW revision 43 with 90 nodes, 131 edges, three lanes and 71 bundled files.
 
-It converts character reference art into a **True-4K (`2880×3840`)** or **Bust (`1440×1920`)** Live2D Cubism `.moc3` model (default: a single unified `.moc3` with native `.exp3.json` toggle expressions and `0 UNKNOWN` layers), standalone WASM Web player, and a zero-SDK WebGL2 interactive Studio.
+## Install
 
-## Architecture
+1. Enable C(indy)AW (`c-agent-workflow`) in Cindy. Download the JSON above and import it. Existing installations can update from the catalog and retain local model bindings.
+2. Choose models for art direction, engineering and independent visual review. The default art route needs Antigravity Gemini ACP with built-in image generation. The reviewer must be able to inspect images. The bundle excludes personal model routes, local paths, credentials and character art.
+3. Run the CAW environment check. The pipeline uses Python 3.10+, Pillow, NumPy, SciPy, psd-tools, FFmpeg and Chrome, Edge or Chromium for visual comparisons. OpenCV enables optional SIFT registration. PSD2Live v3.9.1 is fetched when needed. CAW Studio ships prebuilt with its corresponding sources. Normal use requires neither a checkout of the upstream Studio nor a Node.js installation.
 
-- **Lane 1 — Art Director, Upgrade Branch & Loud HITL**: handles both full `new_build` runs (drafting `character_spec.json`, Master + expression contact sheet, **HITL #1**, and multi-zone part sheets) and in-place **Existing-Character Upgrades / Retrofits** (`run_mode=upgrade_existing|surgical_fix`: zero-token `upgrade_audit.py` deliverables backup + v6 gap scan -> fast `code_cut_rig_only` or anchored `delta_art_needed`), triggers loud **HITL #1/#2** alerts (`notify_current_turn` + optional `notify_session_id` cross-session ping with clickable `sessionUrl`, plus Before/After upgrade comparison), and routes revision requests via `final_feedback_router`.
-- **Lane 2 — Pipeline Engineer & Surgical Repair**: executes zero-token deterministic gates (`cut_qa` and `build_export`) and performs surgical repairs on specs, part masks, patches, or PSD2Live rigging before looping back to re-verify.
-- **Lane 3 — Independent Multimodal Visual Auditor (Read-Only)**: compares live 1:1 WebGL2 macro captures (extreme gaze, 5-stage blink, open mouth, neck-to-collar seam) and PSD2Live native pose renders against the user's reference art before handing off to final user approval.
+## Choose a task
 
-## Install & Setup
+Set `workspace_dir` to a separate directory for each character and describe the work in `character_brief`. Supply `reference_images` for new characters.
 
-1. Install and enable the **C(indy)AW** (`c-agent-workflow`) plugin in Cindy.
-2. Download [live2d-character-factory.caw.json](../cindy/live2d-character-factory/live2d-character-factory.caw.json) and import it via C(indy)AW Studio (**Import Workflow**) or `caw_import_workflow`. [cindy/catalog.json](../cindy/catalog.json) records its exact `file_sha256`, revision and dependencies.
-3. Personal model routes are stripped on export; bind your own models to the 3 role slots (`art_director_binding`, `engineer_binding`, `reviewer_binding`) in C(indy)AW using each slot's `recommendedModelHint`. Lane 1 requires multimodal image generation (such as Nano Banana 3 / image generation tools) and Lane 3 requires multimodal vision review.
-4. Run **Check Env / Auto-Install** in C(indy)AW (or `caw_check_environment({ workflowId: "live2d-character-factory-v1", autoInstall: true })`). This extracts all 19 bundled `live2d-pipeline` files into `~/.cindy-caw/toolkits/live2d-pipeline` and all 3 bundled cross-platform dual-engine preview portal files (`open_web_preview.py` + `preview_portal/`) into `~/.cindy-caw/toolkits/live2d-preview` with SHA-256 verification, installs missing Python dependencies (`pillow`, `numpy`, `scipy`, `psd-tools`, plus optional `opencv-python-headless` for SIFT+RANSAC sheet registration), and auto-locates or installs FFmpeg via the bundled `scripts/ensure_ffmpeg.py` helper on Windows (handling pre-existing WinGet packages without failing on upgrade). `GEMINI_API_KEY` is marked **optional** and is only needed if you explicitly choose `image_backend=gemini_batch_split`.
-5. Ensure **Python 3.10+**, **Node.js 18+**, **Git**, **FFmpeg**, and a local **Chrome / Edge / Chromium** browser (for headless WebGL2 1:1 macro QA) are available. On first run, Stage 0 (`bootstrap --auto-fetch`) checks out pinned `Misakago/langcore-live2d-studio` commit `2b0935d51087` (inheriting upstream 9-axis head tracking, VBridger mouth + `tongueOut`, and 3D iPhone eye tracking), strips its sample character art, strictly applies the bundled `patches/web_studio_v6.patch.txt`, and downloads the official portable `tsunehimatoi/psd2live` v3.9.1 release for your OS/architecture. Stage 3 runs OpenCV SIFT+RANSAC automatic sheet registration (`alignment_report.json`) with native transparent RGBA passthrough and a 12-rule deterministic pixel & SHA-256 lock gate including Rule #8 (`check_rear_hair` + 4-panel `rear_hair_check.png`).
+| Goal | `run_mode` | Other inputs |
+| --- | --- | --- |
+| Start from an illustration | `new_build` | Choose `auto`, `bust` or `full_body_4k` for `scope` |
+| Extend an approved model | `extend` | Set `upgrade_targets` to `expressions`, `arms` or `expressions,arms` |
+| Upgrade an existing model or add detail | `upgrade_existing` | For extra layers, request `detail` and describe the movement or occlusion |
+| Repair a specific defect | `surgical_fix` | Identify the affected part and frame |
+| Review a staged candidate | `review_candidate` | Use the original character workspace |
 
-## Required Run Inputs
+Approve the static artwork first and the basic Live2D model next. Upgrades reuse approved parts and recover missing layers from existing sources where possible. If you request expressions and arms together, the workflow builds and reviews one candidate. It asks for separate approvals before publishing both changes together.
 
-- `reference_images`: path(s) to the character reference image(s).
-- `workspace_dir`: target output directory for the character project and deliverables.
-- `character_brief`: style notes, framing preferences, and toggleable accessories/variants (e.g. veil, glasses, jacket).
-- Optional overrides: `scope` (`auto` | `bust` | `full_body_4k`), `variant_export_mode` (`single_toggle` | `split_models`), `image_backend` (`builtin_chroma` default free zero-config | `cindy_media_rgba` Cindy-managed Gemini API lossless RGBA | `gemini_batch_split` optional local `GEMINI_API_KEY` 4-round batch split), `run_mode` (`new_build` default | `upgrade_existing` | `surgical_fix`), `upgrade_targets` (default `all`, or comma-separated e.g. `head9axis,sift_align,rear_hair_gate,vbridger_mouth,web_studio_v6,psd2live_reexport,native_rgba`), `notify_session_id` (main Cindy session ID for loud HITL #1/#2 alerts with clickable `sessionUrl`), and `pipeline_dir` (auto-resolved via `{{env.live2d_pipeline}}`).
+## Image generation and resource limits
 
-## Upstream Attribution & Licenses
+The default `image_backend=builtin_rgba` requests PNGs with real transparency through Gemini ACP. Set `art_workers=1` for a single worker. The default limit is two. Workers skip verified cache hits, can group compatible small parts into two or four cells, and retry rejected cells individually. Memory pressure and rate limits reduce concurrency. Cutting, PSD creation, native export and automated rendering run serially.
 
-This package bundles portable pipeline scripts and patches under **AGPL-3.0** and builds on two upstream projects. Retain [UPSTREAM-LICENSE.txt](../cindy/live2d-character-factory/UPSTREAM-LICENSE.txt) beside the package (full `CREDITS.md` and `LICENSE.txt` are also embedded inside `bundledAssets`):
+Select `gemini_batch_split` explicitly for the Gemini API route that splits the initial artwork into layers. Use a local `GEMINI_API_KEY` or pass a private file through `gemini_env_file`. CAW remembers the file path on that computer. The helper `scripts/run_gemini_batch_split.py --check-only` checks configuration. Verify available quota separately. Other choices include `gpt_rgba`, `cindy_media_rgba` and `builtin_chroma`.
 
-- [Misakago/langcore-live2d-studio](https://github.com/Misakago/langcore-live2d-studio) — code & skill under **AGPL-3.0**. Its upstream sample character assets (`public/model/**`, licensed under **CC BY-NC-ND 4.0**) are **never** bundled here and are removed automatically during Stage 0 bootstrap before applying the engine-only patch.
-- [tsunehimatoi/psd2live](https://github.com/tsunehimatoi/psd2live) — **GPL-3.0**. Official portable v3.9.1 binaries are fetched on demand from upstream GitHub Releases rather than redistributed inside the workflow JSON.
+## Motion and review
+
+An accepted wave unlocks the palm, curled fingers and thumb. The hand-over-heart pose unlocks the back of the hand. With `left_hand_mode=auto`, similar hands can share mirrored art. Choose `separate` for asymmetric clothing or markings. Each sleeve, cuff and resting hand retains its original artwork.
+
+Independent review compares the Web and native players for expression labels, eyelid transitions, wrist alignment, isolated finger motion and return to rest. CAW Studio offers a nine-direction head control, parameter sliders, expression and gesture presets, and optional local face and two-hand tracking. Native models depend on the host to supply tracking parameters.
+
+## Credits and licenses
+
+The toolkit ships under [AGPL-3.0](../cindy/live2d-character-factory/UPSTREAM-LICENSE.txt) with `CREDITS.md` and `LICENSE.txt`. Individual components retain their respective licenses.
+
+- [LangCore Live2D Studio](https://github.com/Misakago/langcore-live2d-studio) supplies selected rendering, physics, parameter mapping and layer splitting code. Upstream demo characters and artwork are excluded.
+- [PSD2Live](https://github.com/tsunehimatoi/psd2live) handles PSD, Cubism and player exports. It is downloaded on demand.
+- [img2live2d-skill](https://github.com/youngstudent2/img2live2d-skill) informed layer planning, expression coverage and review design.
+- [MediaPipe](https://github.com/google-ai-edge/mediapipe) provides optional face and hand tracking. The runtime and models are fetched on demand.

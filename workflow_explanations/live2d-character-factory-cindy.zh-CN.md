@@ -1,8 +1,16 @@
-# Cindy 版 Live2D 角色工厂 3.6.0
+# Cindy 版 Live2D 角色工厂 3.6.1
 
 [English](live2d-character-factory-cindy.md) · [工作流包](../cindy/live2d-character-factory/live2d-character-factory.caw.json) · [版本与 SHA-256](../cindy/catalog.json)
 
-从一张立绘制作 4K 全身或半身 Live2D 角色，也可以在已有模型上补画表情、双手和手臂动作。3.6.0 使用 CAW 修订 74，包含 115 个节点、169 条连接、3 条泳道和 88 个内嵌文件。
+从一张立绘制作 4K 全身或半身 Live2D 角色，也可以在已有模型上补画表情、双手和手臂动作。3.6.1 使用 CAW 修订 75，包含 115 个节点、169 条连接、3 条泳道和 90 个内嵌文件。
+
+## 更新到 3.6.1
+
+先将运行工作流的 **C(indy)AW 插件更新到 1.1.10 或更高版本**，再导入工作流包，在环境检查中同步工具文件。插件修复了并发安装时脚本尾部可能重复写入的问题。如果安装中断后 `paired_review.py` 等脚本报语法错误，重新同步完整脚本即可，保留原候选和已导出的模型。
+
+- **透明图层**。[Nano Banana 3 支持透明背景](https://antigravity.google/blog/nano-banana-3/)。Gemini ACP 默认请求透明 PNG，并检查原始文件的透明通道。只有确认已交付全不透明图时，才会先尝试在本地去掉均匀的绿底或品红底。无法安全提取时，符合条件的素材可在重试预算内用原渠道补一次纯色底，结果须重新目检。503、未收到文件、权限或额度错误、请求结果不明都不会触发这次补单。半透明面纱仍要求原生透明。
+- **服装漏装**。独立马甲使用 `jacket_torso`，与 `upper_zone` 对齐，装配在 `dress_bodice` 前方。返修时可按绑定的素材和验收回执补装，复核像素、位置、可见度与层序，无需重画。
+- **如果连续拿到 JPEG 原图**，先确认美术会话绑定的是预期的 Antigravity ACP 插件。插件或 [Antigravity CLI](https://antigravity.google/docs/cli/reference/) 过旧时建议更新，随后用新会话检查原文件。仅凭聊天预览无法判断原图是否透明。
 
 ## 3.6.0 如何减少重复审阅
 

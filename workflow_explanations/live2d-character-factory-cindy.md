@@ -1,8 +1,16 @@
-# Live2D Character Factory 3.6.0 for Cindy
+# Live2D Character Factory 3.6.1 for Cindy
 
 [中文](live2d-character-factory-cindy.zh-CN.md) · [Workflow bundle](../cindy/live2d-character-factory/live2d-character-factory.caw.json) · [Version and SHA-256](../cindy/catalog.json)
 
-Build a 4K full-body or bust model from character artwork, or add expressions and arm motions to an existing model. Version 3.6.0 ships CAW revision 74 with 115 nodes, 169 edges, three lanes and 88 bundled files.
+Build a 4K full-body or bust model from character artwork, or add expressions and arm motions to an existing model. Version 3.6.1 ships CAW revision 75 with 115 nodes, 169 edges, three lanes and 90 bundled files.
+
+## Updating to 3.6.1
+
+Update **C(indy)AW to 1.1.10 or later** in the instance that runs this workflow. Then import the bundle and sync its toolkit files in the environment check. The plugin fixes an installer issue that could append duplicate code during overlapping writes. If a script such as `paired_review.py` has a syntax error after an interrupted installation, sync a clean copy and keep the existing candidate and exported model.
+
+- **Transparent layers.** [Nano Banana 3 supports transparent backgrounds](https://antigravity.google/blog/nano-banana-3/). With Gemini ACP, the workflow requests an original transparent PNG and checks the actual alpha channel. If the delivered image is fully opaque, it first tries to remove a uniform green or magenta background locally. When that is unsafe, eligible artwork gets at most one solid-background request on the same provider within the retry budget. A reviewer checks the result before acceptance. A 503, missing output, permission or quota error, or unknown request outcome never triggers this fallback. A translucent veil still requires real transparency.
+- **Costume layers.** Keep an independent vest in `jacket_torso` aligned with `upper_zone`. The cutter places it in front of `dress_bodice`. If it was omitted, a repair can use the bound artwork and its acceptance receipt, then check pixels, position, visibility and drawing order without buying another image.
+- **If originals keep arriving as JPEGs**, check that the art lane uses the intended Antigravity ACP plugin. Update that plugin and the [Antigravity CLI](https://antigravity.google/docs/cli/reference/) if outdated, then check the original file in a fresh session. A flattened preview alone cannot establish what the tool delivered.
 
 ## Incremental review in 3.6.0
 

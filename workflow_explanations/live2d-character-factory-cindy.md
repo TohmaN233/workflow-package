@@ -1,8 +1,16 @@
-# Live2D Character Factory 3.5.2 for Cindy
+# Live2D Character Factory 3.6.0 for Cindy
 
 [中文](live2d-character-factory-cindy.zh-CN.md) · [Workflow bundle](../cindy/live2d-character-factory/live2d-character-factory.caw.json) · [Version and SHA-256](../cindy/catalog.json)
 
-Build a 4K full-body or bust model from character artwork, or add expressions and arm motions to an existing model. Version 3.5.2 ships CAW revision 71 with 114 nodes, 167 edges, three lanes and 86 bundled files.
+Build a 4K full-body or bust model from character artwork, or add expressions and arm motions to an existing model. Version 3.6.0 ships CAW revision 74 with 115 nodes, 169 edges, three lanes and 88 bundled files.
+
+## Incremental review in 3.6.0
+
+The first independent review covers every comparison sheet. After a repair, the reviewer checks the reported area, related motions, changed evidence and full-body samples. For example, a right wrist repair brings back the right arm and two-hand motions. Changes to a left-hand image, expression label or related control also bring that group back into review.
+
+Only explicit approvals for unchanged evidence from the same candidate carry over. Missing or mismatched review records and unclear repair scopes trigger a full review. Automated checks still cover both players, and you retain final approval.
+
+Independent batches with confirmed corrections can use two lanes in the original queue when memory and generation slots permit. Requests with unknown outcomes stay on hold.
 
 ## Install
 
@@ -34,7 +42,7 @@ Select `gemini_batch_split` for Gemini API layer splitting and batched extension
 
 ## Motion and review
 
-An accepted wave unlocks the palm, curled fingers and thumb. The hand-over-heart pose unlocks the back of the hand. With `left_hand_mode=auto`, similar hands can share mirrored art. Choose `separate` for asymmetric clothing or markings. Continuous wrist poses keep the original cuffs. Check that the moving hand stays in front of the opposite arm while raising and lowering it. At the same zoom compare resting, open and victory poses. For slightly overlong resting white gloves, only the resting plate is resized to match the raised hand.
+An accepted wave unlocks the palm, curled fingers and thumb. The hand-over-heart pose unlocks the back of the hand. With `left_hand_mode=auto`, similar hands can share mirrored art. Choose `separate` for asymmetric clothing or markings. Continuous wrist poses keep the original cuffs. Check both hand-over-heart motions in both players. The moving hand and forearm should stay in front of the opposite arm on the way up and down. Use `hand_size_pairs.png` to compare resting, open and back-of-hand views at a fixed zoom. When both players confirm an overlong resting hand, the workflow can scale that view about the wrist while preserving the original art, raised poses and finger rig. After correction, the hand lengths must agree within 5% in both players.
 
 Moving a wrist anchor keeps the approved choice of mirrored or separate hand art. If an older installer overwrote that choice, the workflow checks the candidate, source images and saved checksums before restoring the exact plan. It then fits both hands again and requests a fresh review using the same artwork. If the evidence conflicts or the same inputs fail again, the workflow keeps the candidate and reports the reason. Only a confirmed wait for a render slot returns to the render queue.
 

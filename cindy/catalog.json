@@ -11,16 +11,16 @@
       "id": "live2d-character-factory-v1",
       "name": "live2d-character-factory",
       "platform": "cindy",
-      "package_version": "3.5.2",
-      "workflow_revision": 71,
+      "package_version": "3.6.0",
+      "workflow_revision": 74,
       "format": "caw.workflow.bundle.v1",
       "path": "cindy/live2d-character-factory/live2d-character-factory.caw.json",
-      "file_sha256": "bbf04df917ee1a6d1a797656dbe89abce3aac6b18406a87d39a0f2bdf2e2f00a",
-      "file_bytes": 3991884,
-      "node_count": 114,
-      "edge_count": 167,
+      "file_sha256": "b412dead3724d2c572aff1b547770c3e8237ad7a6c816a174de622edd4fbc675",
+      "file_bytes": 4074473,
+      "node_count": 115,
+      "edge_count": 169,
       "lane_count": 3,
-      "bundled_asset_count": 86,
+      "bundled_asset_count": 88,
       "license": "AGPL-3.0",
       "upstream_projects": [
         {
@@ -68,8 +68,8 @@
         "bundled_toolkits": [
           {
             "id": "live2d_pipeline",
-            "target_subdir": "toolkits/live2d-pipeline-v3.5.2",
-            "file_count": 86
+            "target_subdir": "toolkits/live2d-pipeline-v3.6.0",
+            "file_count": 88
           }
         ],
         "runtime_tools": [
@@ -82,7 +82,7 @@
           "GEMINI_API_KEY or a private file supplied via gemini_env_file for gemini_batch_split"
         ]
       },
-      "release_notes": "3.5.2 preserves verified hand plans through fitting and repairs. Studio and new PSD exports remove the legacy upper-arm fill that swung out from behind the bodice. Paired review now includes underarm close-ups during the lift and at its peak. Temporary Windows file locks trigger bounded local retries. Cleanup warnings no longer mask the QA result or cause another art request."
+      "release_notes": "3.6.0 introduces incremental visual review. Repairs revisit the affected expressions or hand motions, related controls and any evidence that changed. Automated checks still cover both players. Missing review history triggers a full review. This update also fixes hand-over-heart layering, checks resting and raised hand size at the same zoom, and allows two independent repair batches when resources permit."
     }
   ]
 }

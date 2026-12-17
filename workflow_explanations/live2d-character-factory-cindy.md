@@ -1,8 +1,8 @@
-# Live2D Character Factory 3.5.0 for Cindy
+# Live2D Character Factory 3.5.2 for Cindy
 
 [中文](live2d-character-factory-cindy.zh-CN.md) · [Workflow bundle](../cindy/live2d-character-factory/live2d-character-factory.caw.json) · [Version and SHA-256](../cindy/catalog.json)
 
-Build a 4K full-body or bust model from character artwork, or add expressions and arm motions to an existing model. Version 3.5.0 ships CAW revision 69 with 107 nodes, 153 edges, three lanes and 85 bundled files.
+Build a 4K full-body or bust model from character artwork, or add expressions and arm motions to an existing model. Version 3.5.2 ships CAW revision 71 with 114 nodes, 167 edges, three lanes and 86 bundled files.
 
 ## Install
 
@@ -36,7 +36,13 @@ Select `gemini_batch_split` for Gemini API layer splitting and batched extension
 
 An accepted wave unlocks the palm, curled fingers and thumb. The hand-over-heart pose unlocks the back of the hand. With `left_hand_mode=auto`, similar hands can share mirrored art. Choose `separate` for asymmetric clothing or markings. Continuous wrist poses keep the original cuffs. Check that the moving hand stays in front of the opposite arm while raising and lowering it. At the same zoom compare resting, open and victory poses. For slightly overlong resting white gloves, only the resting plate is resized to match the raised hand.
 
+Moving a wrist anchor keeps the approved choice of mirrored or separate hand art. If an older installer overwrote that choice, the workflow checks the candidate, source images and saved checksums before restoring the exact plan. It then fits both hands again and requests a fresh review using the same artwork. If the evidence conflicts or the same inputs fail again, the workflow keeps the candidate and reports the reason. Only a confirmed wait for a render slot returns to the render queue.
+
 Independent review compares the Web and native players for expression labels, eyelid transitions, wrist alignment, isolated finger motion and return to rest. CAW Studio offers a nine-direction head control, parameter sliders, expression and gesture presets, and optional local face and two-hand tracking. Matching previews reuse the local server and its directory index. Updating Studio leaves existing PSD and MOC3 files intact. To carry the corrections into native files, export from the original assets and review again. Native models depend on the host to supply tracking parameters.
+
+Studio masks the old horizontal fill along the inside of each upper arm at texture load. The PSD exporter applies the same correction to the export copy. Source artwork and bone positions stay intact. Reload Studio to see the change on an existing model. Previously exported native files need a fresh export. New cuts preserve the drawn shoulder silhouette. The last two rows of `both_hands.png` show each underarm in both players at mid-lift and peak wrist turn.
+
+A transient Windows lock on a local status file or review image gets up to five retries. Browser and native worker cleanup runs after the child process exits. A persistent cleanup lock raises a warning and preserves the actual review result. A failed visual check still blocks approval. These retries never submit an image-generation request.
 
 ## Credits and licenses
 

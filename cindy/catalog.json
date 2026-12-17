@@ -11,16 +11,16 @@
       "id": "live2d-character-factory-v1",
       "name": "live2d-character-factory",
       "platform": "cindy",
-      "package_version": "3.5.0",
-      "workflow_revision": 69,
+      "package_version": "3.5.2",
+      "workflow_revision": 71,
       "format": "caw.workflow.bundle.v1",
       "path": "cindy/live2d-character-factory/live2d-character-factory.caw.json",
-      "file_sha256": "5440d98f39bdbe5a574e6932370a7cd38dbd0e9456ed1c81a51961568cee3888",
-      "file_bytes": 3944315,
-      "node_count": 107,
-      "edge_count": 153,
+      "file_sha256": "bbf04df917ee1a6d1a797656dbe89abce3aac6b18406a87d39a0f2bdf2e2f00a",
+      "file_bytes": 3991884,
+      "node_count": 114,
+      "edge_count": 167,
       "lane_count": 3,
-      "bundled_asset_count": 85,
+      "bundled_asset_count": 86,
       "license": "AGPL-3.0",
       "upstream_projects": [
         {
@@ -68,8 +68,8 @@
         "bundled_toolkits": [
           {
             "id": "live2d_pipeline",
-            "target_subdir": "toolkits/live2d-pipeline-v3.5.0",
-            "file_count": 85
+            "target_subdir": "toolkits/live2d-pipeline-v3.5.2",
+            "file_count": 86
           }
         ],
         "runtime_tools": [
@@ -82,7 +82,7 @@
           "GEMINI_API_KEY or a private file supplied via gemini_env_file for gemini_batch_split"
         ]
       },
-      "release_notes": "3.5.0 combines expression and hand approval when both are requested. Reviewers can return targeted changes on the same candidate. The workflow checks actual differences, reuses verified art and exports, and verifies the approved version again before switching. Improved wrist continuity, resting glove size and arm occlusion. Studio reuses a shared preview process and directory index. The Gemini batch package includes the rear-hair checker."
+      "release_notes": "3.5.2 preserves verified hand plans through fitting and repairs. Studio and new PSD exports remove the legacy upper-arm fill that swung out from behind the bodice. Paired review now includes underarm close-ups during the lift and at its peak. Temporary Windows file locks trigger bounded local retries. Cleanup warnings no longer mask the QA result or cause another art request."
     }
   ]
 }

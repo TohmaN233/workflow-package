@@ -11,16 +11,16 @@
       "id": "live2d-character-factory-v1",
       "name": "live2d-character-factory",
       "platform": "cindy",
-      "package_version": "3.4.0",
-      "workflow_revision": 43,
+      "package_version": "3.5.0",
+      "workflow_revision": 69,
       "format": "caw.workflow.bundle.v1",
       "path": "cindy/live2d-character-factory/live2d-character-factory.caw.json",
-      "file_sha256": "4d01e38e747b641658008560afd6c9571bc50183ae473c3df0549712e4148448",
-      "file_bytes": 3166064,
-      "node_count": 90,
-      "edge_count": 131,
+      "file_sha256": "5440d98f39bdbe5a574e6932370a7cd38dbd0e9456ed1c81a51961568cee3888",
+      "file_bytes": 3944315,
+      "node_count": 107,
+      "edge_count": 153,
       "lane_count": 3,
-      "bundled_asset_count": 71,
+      "bundled_asset_count": 85,
       "license": "AGPL-3.0",
       "upstream_projects": [
         {
@@ -62,28 +62,27 @@
           "pillow>=10.0.0",
           "numpy>=1.26.0",
           "scipy>=1.11.0",
-          "psd-tools>=1.9.30"
+          "psd-tools>=1.9.30",
+          "opencv-python-headless>=4.9.0"
         ],
         "bundled_toolkits": [
           {
             "id": "live2d_pipeline",
-            "target_subdir": "toolkits/live2d-pipeline-v3.4.0",
-            "file_count": 71
+            "target_subdir": "toolkits/live2d-pipeline-v3.5.0",
+            "file_count": 85
           }
         ],
         "runtime_tools": [
           "Chrome / Edge / Chromium for headless WebGL2 review",
           "PSD2Live v3.9.1 for native exports, downloaded on demand",
-          "Image generation defaults to builtin_rgba using the Antigravity Gemini ACP built-in generator. Select gemini_batch_split explicitly to use a local Gemini API key for initial layer splitting."
+          "Select one available image provider. Gemini ACP is the default. The Gemini batch API, built-in GPT image generation, OpenAI API, connected media providers and explicit chroma keying are also supported."
         ],
-        "optional_python_packages": [
-          "opencv-python-headless>=4.9.0"
-        ],
+        "optional_python_packages": [],
         "optional_env_vars": [
           "GEMINI_API_KEY or a private file supplied via gemini_env_file for gemini_batch_split"
         ]
       },
-      "release_notes": "3.4.0 adds up to two independent Gemini ACP image requests, content-based reuse and per-cell retries. Expression overlays and pose references can start together after base approval. Hand plates unlock per approved pose, with mirrored or separate left artwork. Staged changes share one export and independent review. Facial expressions and arm motions have separate approval steps before a single promotion. The bundled CAW Studio includes a nine-direction head control, sliders and optional face and two-hand tracking."
+      "release_notes": "3.5.0 combines expression and hand approval when both are requested. Reviewers can return targeted changes on the same candidate. The workflow checks actual differences, reuses verified art and exports, and verifies the approved version again before switching. Improved wrist continuity, resting glove size and arm occlusion. Studio reuses a shared preview process and directory index. The Gemini batch package includes the rear-hair checker."
     }
   ]
 }

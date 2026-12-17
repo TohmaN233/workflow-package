@@ -1,14 +1,14 @@
-# Live2D Character Factory 3.4.0 for Cindy
+# Live2D Character Factory 3.5.0 for Cindy
 
 [中文](live2d-character-factory-cindy.zh-CN.md) · [Workflow bundle](../cindy/live2d-character-factory/live2d-character-factory.caw.json) · [Version and SHA-256](../cindy/catalog.json)
 
-Build a 4K full-body or bust model from character artwork, or add expressions and arm motions to an existing model. Version 3.4.0 ships CAW revision 43 with 90 nodes, 131 edges, three lanes and 71 bundled files.
+Build a 4K full-body or bust model from character artwork, or add expressions and arm motions to an existing model. Version 3.5.0 ships CAW revision 69 with 107 nodes, 153 edges, three lanes and 85 bundled files.
 
 ## Install
 
 1. Enable C(indy)AW (`c-agent-workflow`) in Cindy. Download the JSON above and import it. Existing installations can update from the catalog and retain local model bindings.
 2. Choose models for art direction, engineering and independent visual review. The default art route needs Antigravity Gemini ACP with built-in image generation. The reviewer must be able to inspect images. The bundle excludes personal model routes, local paths, credentials and character art.
-3. Run the CAW environment check. The pipeline uses Python 3.10+, Pillow, NumPy, SciPy, psd-tools, FFmpeg and Chrome, Edge or Chromium for visual comparisons. OpenCV enables optional SIFT registration. PSD2Live v3.9.1 is fetched when needed. CAW Studio ships prebuilt with its corresponding sources. Normal use requires neither a checkout of the upstream Studio nor a Node.js installation.
+3. Run the CAW environment check. The pipeline uses Python 3.10+, Pillow, NumPy, SciPy, psd-tools, FFmpeg and Chrome, Edge or Chromium for visual comparisons. OpenCV handles layer registration, hand fitting and visual checks. PSD2Live v3.9.1 is fetched when needed. CAW Studio ships prebuilt with its corresponding sources. Normal use requires neither a checkout of the upstream Studio nor a Node.js installation.
 
 ## Choose a task
 
@@ -22,19 +22,21 @@ Set `workspace_dir` to a separate directory for each character and describe the 
 | Repair a specific defect | `surgical_fix` | Identify the affected part and frame |
 | Review a staged candidate | `review_candidate` | Use the original character workspace |
 
-Approve the static artwork first and the basic Live2D model next. Upgrades reuse approved parts and recover missing layers from existing sources where possible. If you request expressions and arms together, the workflow builds and reviews one candidate. It asks for separate approvals before publishing both changes together.
+Approve the static artwork first and the basic Live2D model next. Upgrades reuse approved parts and recover missing layers from existing sources where possible. You can request either extension on its own. When both are selected, independent batches can run in parallel. The workflow exports one combined candidate for independent review and asks you to approve both sections in one step. Approval archives the previous model and switches the local version. Pending reviews remain open until you respond.
+
+To return a candidate, describe the expression or gesture, which side is affected and what should change. You can submit several corrections together. The workflow identifies the affected layers and checks their locks before editing. Color discrepancies use local adjustments. Review checks for an actual change. Updating the candidate or the original invalidates the old approval.
 
 ## Image generation and resource limits
 
-The default `image_backend=builtin_rgba` requests PNGs with real transparency through Gemini ACP. Set `art_workers=1` for a single worker. The default limit is two. Workers skip verified cache hits, can group compatible small parts into two or four cells, and retry rejected cells individually. Memory pressure and rate limits reduce concurrency. Cutting, PSD creation, native export and automated rendering run serially.
+The default `image_backend=builtin_rgba` requests PNGs with real transparency through Gemini ACP. Set `art_workers=1` for a single worker. The default limit is two. Workers skip verified cache hits, can group compatible small parts into two or four cells, and retry rejected cells individually. Memory pressure and rate limits reduce concurrency. Image review passes text findings between batches. Cutting, PSD creation, native export and automated rendering run serially. Matching, verified exports can be reused.
 
-Select `gemini_batch_split` explicitly for the Gemini API route that splits the initial artwork into layers. Use a local `GEMINI_API_KEY` or pass a private file through `gemini_env_file`. CAW remembers the file path on that computer. The helper `scripts/run_gemini_batch_split.py --check-only` checks configuration. Verify available quota separately. Other choices include `gpt_rgba`, `cindy_media_rgba` and `builtin_chroma`.
+Select `gemini_batch_split` for Gemini API layer splitting and batched extension artwork. The package includes the rear-hair check for full-image splits. Use a local `GEMINI_API_KEY` or pass a private file through `gemini_env_file`. CAW remembers the file path on that computer. The helper `scripts/run_gemini_batch_split.py --check-only` checks configuration. Verify available quota separately. Other choices include built-in GPT image generation (`gpt_rgba`), OpenAI API (`openai_api_rgba`), connected media providers (`cindy_media_rgba`) and explicit chroma keying (`builtin_chroma`).
 
 ## Motion and review
 
-An accepted wave unlocks the palm, curled fingers and thumb. The hand-over-heart pose unlocks the back of the hand. With `left_hand_mode=auto`, similar hands can share mirrored art. Choose `separate` for asymmetric clothing or markings. Each sleeve, cuff and resting hand retains its original artwork.
+An accepted wave unlocks the palm, curled fingers and thumb. The hand-over-heart pose unlocks the back of the hand. With `left_hand_mode=auto`, similar hands can share mirrored art. Choose `separate` for asymmetric clothing or markings. Continuous wrist poses keep the original cuffs. Check that the moving hand stays in front of the opposite arm while raising and lowering it. At the same zoom compare resting, open and victory poses. For slightly overlong resting white gloves, only the resting plate is resized to match the raised hand.
 
-Independent review compares the Web and native players for expression labels, eyelid transitions, wrist alignment, isolated finger motion and return to rest. CAW Studio offers a nine-direction head control, parameter sliders, expression and gesture presets, and optional local face and two-hand tracking. Native models depend on the host to supply tracking parameters.
+Independent review compares the Web and native players for expression labels, eyelid transitions, wrist alignment, isolated finger motion and return to rest. CAW Studio offers a nine-direction head control, parameter sliders, expression and gesture presets, and optional local face and two-hand tracking. Matching previews reuse the local server and its directory index. Updating Studio leaves existing PSD and MOC3 files intact. To carry the corrections into native files, export from the original assets and review again. Native models depend on the host to supply tracking parameters.
 
 ## Credits and licenses
 

@@ -1,14 +1,14 @@
-# Cindy 版 Live2D 角色工厂 3.4.0
+# Cindy 版 Live2D 角色工厂 3.5.0
 
 [English](live2d-character-factory-cindy.md) · [工作流包](../cindy/live2d-character-factory/live2d-character-factory.caw.json) · [版本与 SHA-256](../cindy/catalog.json)
 
-从一张立绘制作 4K 全身或半身 Live2D 角色，也可以在已有模型上补画表情、双手和手臂动作。3.4.0 使用 CAW 修订 43，包含 90 个节点、131 条连接、3 条泳道和 71 个内嵌文件。
+从一张立绘制作 4K 全身或半身 Live2D 角色，也可以在已有模型上补画表情、双手和手臂动作。3.5.0 使用 CAW 修订 69，包含 107 个节点、153 条连接、3 条泳道和 85 个内嵌文件。
 
 ## 安装
 
 1. 在 Cindy 中启用 C(indy)AW（`c-agent-workflow`）。下载上面的 JSON，导入工作流。已有安装可以通过目录更新并保留本机绑定。
 2. 为美术、工程、独立审阅分别选择可用模型。默认美术路线需要带内置生图的 Antigravity Gemini ACP，审阅模型需能读图。便携包不含本机模型绑定、私有路径、密钥或角色素材。
-3. 在 CAW 检查运行环境。需要 Python 3.10+、Pillow、NumPy、SciPy、psd-tools、FFmpeg 和用于画面对照的 Chrome、Edge 或 Chromium。OpenCV 用于可选的 SIFT 配准。按需获取 PSD2Live v3.9.1。包中附有编译好的 CAW Studio 与对应源码，常规运行无需克隆上游 Studio 或安装 Node.js。
+3. 在 CAW 检查运行环境。需要 Python 3.10+、Pillow、NumPy、SciPy、psd-tools、FFmpeg 和用于画面对照的 Chrome、Edge 或 Chromium。OpenCV 用于图层配准、手部装配与画面检查。按需获取 PSD2Live v3.9.1。包中附有编译好的 CAW Studio 与对应源码，常规运行无需克隆上游 Studio 或安装 Node.js。
 
 ## 选择任务
 
@@ -22,19 +22,21 @@
 | 只改某个问题 | `surgical_fix` | 写明待修部件和问题画面 |
 | 复核现有候选 | `review_candidate` | 使用原角色工程目录 |
 
-先确认静态立绘，再确认基础 Live2D。旧角色优先复用已通过的部件。若缺少必要图层，先利用原始素材定向补切，确需新画时再补图。选择两项扩展时，表情和手势共用一次候选构建与独立审阅，分别经人工确认后统一发布。
+先确认静态立绘，再确认基础 Live2D。旧角色优先复用已通过的部件。若缺少必要图层，先利用原始素材定向补切，确需新画时再补图。表情和手臂都可单选。同时选择两项时，素材可分批并行制作，之后合并导出、独立复审，只提交一次联合验收。通过后工作流归档旧版，再切换本机当前版。未回复时保持待验收。
+
+若只需要修一处，点「拒绝」并写明表情或动作、侧别和期望效果。可同时提交多条意见。工作流先定位关联图层，核对解锁范围，优先在原候选上局部修订。纯色差走本地调色。复审会核对实际改动，候选或原版发生变化后须重新确认。
 
 ## 生图与资源控制
 
-默认 `image_backend=builtin_rgba` 使用 Gemini ACP 内置生图，要求 PNG 真透明。设置 `art_workers=1` 可限制为单路，默认上限为 2。命中缓存的素材不再请求，兼容的小部件可合成两格或四格，失败时单格重试。内存不足或限流时降低并发。切图、PSD、原生导出和自动渲染按顺序运行。
+默认 `image_backend=builtin_rgba` 使用 Gemini ACP 内置生图，要求 PNG 真透明。设置 `art_workers=1` 可限制为单路，默认上限为 2。命中缓存的素材不再请求，兼容的小部件可合成两格或四格，失败时单格重试。内存不足或限流时降低并发。分批审图只交接文字结论。切图、PSD、原生导出和自动渲染按顺序运行。相同输入可以复用已有导出，校验通过的素材无需再生图。
 
-`gemini_batch_split` 是另选的 Gemini API 基础拆件路线。仅在明确选择后使用本机 `GEMINI_API_KEY` 或通过 `gemini_env_file` 提供的私有文件。CAW 在本机记住文件路径。可先用 `scripts/run_gemini_batch_split.py --check-only` 检查配置，额度需另行核对。其他可选方式包括 `gpt_rgba`、`cindy_media_rgba` 和 `builtin_chroma`。
+`gemini_batch_split` 可用于 Gemini API 整图拆分和扩展批量补图。整图助手随包提供后发图层检查脚本。仅在明确选择后使用本机 `GEMINI_API_KEY` 或通过 `gemini_env_file` 提供的私有文件。CAW 在本机记住文件路径。可先用 `scripts/run_gemini_batch_split.py --check-only` 检查配置，额度需另行核对。其他可选方式包括 Codex 内置 `gpt_rgba`、OpenAI API `openai_api_rgba`、已连接的媒体服务 `cindy_media_rgba` 和显式绿幕 `builtin_chroma`。
 
 ## 动作与验收
 
-挥手参考通过后可制作掌心、弯指和拇指，抚胸参考通过后可制作手背。`left_hand_mode=auto` 比较两手外观，允许对称画稿镜像复用。左右服饰或标记不一致时选 `separate`。袖口和垂手保留各侧原画。
+挥手参考通过后可制作掌心、弯指和拇指，抚胸参考通过后可制作手背。`left_hand_mode=auto` 比较两手外观，允许对称画稿镜像复用。左右服饰或标记不一致时选 `separate`。连续掌腕保留两侧袖口。抚胸时，活动的手应盖住对侧垂下的手臂。检查抬手和回落的中间帧，用同一镜头比较垂手、张手和胜利手势的大小。白色长手套垂手略长时，以举手为准，只调整垂手图层。
 
-独立审阅同时核对 Web 与原生播放器的表情标签、闭眼衔接、手腕、手指隔离和动作复位。CAW Studio 提供头部九方向、参数滑杆、表情与手势预设。可按需启用本地面部和双手追踪。原生模型需要由宿主提供追踪参数。
+独立审阅同时核对 Web 与原生播放器的表情标签、闭眼衔接、手腕、手指隔离和动作复位。CAW Studio 提供头部九方向、参数滑杆、表情与手势预设。可按需启用本地面部和双手追踪。预览按角色目录与播放器版本复用服务，加载每个图层时复用角色列表。更新 Studio 不会改写已有的 PSD 或 MOC3。需要把改动带到原生文件时，请用原素材重新导出并验收。原生模型需要由宿主提供追踪参数。
 
 ## 致谢与许可
 

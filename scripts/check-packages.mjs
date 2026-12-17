@@ -12,6 +12,42 @@ const canonical=value=>Array.isArray(value)?'['+value.map(canonical).join(',')+'
 const json=async path=>JSON.parse(await readFile(path,'utf8'));
 const catalogue=await json(resolve(root,'codex/catalog.json'));
 const piCatalogue=await json(resolve(root,'pi/catalog.json'));
+const cindy=await json(resolve(root,'cindy/catalog.json'));
+for(const item of cindy.packages){
+ const raw=await readFile(resolve(root,item.path));
+ assert.equal(raw.length,item.file_bytes,'Cindy file size');
+ assert.equal(hash(raw),item.file_sha256,'Cindy file digest');
+ const bundle=JSON.parse(raw),w=bundle.workflow,assets=bundle.bundledAssets;
+ assert.equal(bundle.format,item.format);
+ assert.equal(w.id,item.id);
+ assert.equal(w.revision,item.workflow_revision);
+ assert.equal(w.updateSource.packageId,item.id);
+ assert.equal(w.updateSource.packageVersion,item.package_version);
+ assert.equal(w.nodes.length,item.node_count);
+ assert.equal(w.edges.length,item.edge_count);
+ assert.equal(w.lanes.length,item.lane_count);
+ assert.equal(assets.length,item.bundled_asset_count);
+ assert.equal(bundle.portableMode,true);
+ assert.equal(bundle.portabilityReport.portable,true);
+ assert.ok(Object.values(w.bindings).every(b=>!b.route),'Remove personal model routes');
+ assert.deepEqual(w.environment.bundledAssets,assets);
+ const paths=new Set();
+ for(const a of assets){
+  assert(!paths.has(a.path),'Duplicate toolkit file '+a.path);
+  paths.add(a.path);
+  const data=Buffer.from(a.content,a.encoding);
+  assert.equal(data.length,a.bytes,a.path);
+  assert.equal(hash(data),a.sha256,a.path);
+ }
+ for(const kit of item.dependencies.bundled_toolkits){
+  const requirement=w.environment.requirements.find(r=>r.id===kit.id);
+  assert.equal(requirement.install.targetSubdir,kit.target_subdir);
+  const included=new Set(assets.filter(a=>a.requirementId===kit.id).map(a=>a.path));
+  assert.equal(included.size,kit.file_count);
+  for(const name of requirement.markerFiles)assert(included.has(name),'Missing toolkit file '+name);
+ }
+ console.log('PASS Cindy',item.name,item.package_version,w.revision);
+}
 const validators={};
 for(const [platform,flag,module] of [['codex','--engine','plugins/codex-agents-workflow/control-plane/lib/workflow-package.mjs'],['pi','--pi-engine','core/workflow-package.mjs']]){
  const index=process.argv.indexOf(flag);

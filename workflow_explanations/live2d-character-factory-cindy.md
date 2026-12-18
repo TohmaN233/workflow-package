@@ -1,12 +1,18 @@
-# Live2D Character Factory 3.6.1 for Cindy
+# Live2D Character Factory 3.8.0 for Cindy
 
 [中文](live2d-character-factory-cindy.zh-CN.md) · [Workflow bundle](../cindy/live2d-character-factory/live2d-character-factory.caw.json) · [Version and SHA-256](../cindy/catalog.json)
 
-Build a 4K full-body or bust model from character artwork, or add expressions and arm motions to an existing model. Version 3.6.1 ships CAW revision 75 with 115 nodes, 169 edges, three lanes and 90 bundled files.
+Build a 4K full-body or bust Live2D model, add expressions and arm motions, or create a separate version with a revised face or outfit. Version 3.8.0 ships workflow revision 100 with 122 nodes, 179 edges, three lanes and 101 bundled files.
 
-## Updating to 3.6.1
+## Updating to 3.8.0
 
-Update **C(indy)AW to 1.1.10 or later** in the instance that runs this workflow. Then import the bundle and sync its toolkit files in the environment check. The plugin fixes an installer issue that could append duplicate code during overlapping writes. If a script such as `paired_review.py` has a syntax error after an interrupted installation, sync a clean copy and keep the existing candidate and exported model.
+This bundle was imported on C(indy)AW 1.2.0. Wait until the workflow is idle before updating the plugin. Import the bundle, retain your local model bindings and sync the 3.8.0 toolkit during the environment check.
+
+- **Keep the original.** Choose `modify_existing`, enter the approved character directory and specify which parts may change. A sibling directory gets a suffix such as `_Ver001`. Studio also displays the version. Approval applies only to the new version.
+- **Check motion in both players.** Plan the boundaries between the torso, shoulders and sleeves before separating layers. Compare the resting pose, partial lift, peak and return. Check for shoulder drift, sleeve notches and stray lines moving with the upper arm. Finger repairs reuse the source plates. Review a closed fist, the V sign and individual finger control.
+- **Recover an interrupted edit.** Confirm the previous worker has stopped and verify the candidate, ticket and saved changes. Resume the original run at the interrupted node. Reuse verified finger alignment when available. The workflow allows up to 200 steps across batches and retains independent review and human approval.
+
+### Compatibility notes for existing projects
 
 - **Transparent layers.** [Nano Banana 3 supports transparent backgrounds](https://antigravity.google/blog/nano-banana-3/). With Gemini ACP, the workflow requests an original transparent PNG and checks the actual alpha channel. If the delivered image is fully opaque, it first tries to remove a uniform green or magenta background locally. When that is unsafe, eligible artwork gets at most one solid-background request on the same provider within the retry budget. A reviewer checks the result before acceptance. A 503, missing output, permission or quota error, or unknown request outcome never triggers this fallback. A translucent veil still requires real transparency.
 - **Costume layers.** Keep an independent vest in `jacket_torso` aligned with `upper_zone`. The cutter places it in front of `dress_bodice`. If it was omitted, a repair can use the bound artwork and its acceptance receipt, then check pixels, position, visibility and drawing order without buying another image.
@@ -35,10 +41,11 @@ Set `workspace_dir` to a separate directory for each character and describe the 
 | Start from an illustration | `new_build` | Choose `auto`, `bust` or `full_body_4k` for `scope` |
 | Extend an approved model | `extend` | Set `upgrade_targets` to `expressions`, `arms` or `expressions,arms` |
 | Upgrade an existing model or add detail | `upgrade_existing` | For extra layers, request `detail` and describe the movement or occlusion |
-| Repair a specific defect | `surgical_fix` | Identify the affected part and frame |
+| Edit a face, outfit or selected layers in a new version | `modify_existing` | Use `edit_scope=face` and `edit_method=restore_portrait` for a full face. For a supplied outfit, use `outfit` and `replace_layers` with a manifest in `edit_files` |
+| Repair the existing character in place (legacy) | `surgical_fix` | Identify the affected part and frame |
 | Review a staged candidate | `review_candidate` | Use the original character workspace |
 
-Approve the static artwork first and the basic Live2D model next. Upgrades reuse approved parts and recover missing layers from existing sources where possible. You can request either extension on its own. When both are selected, independent batches can run in parallel. The workflow exports one combined candidate for independent review and asks you to approve both sections in one step. Approval archives the previous model and switches the local version. Pending reviews remain open until you respond.
+Approve the static artwork first and the basic Live2D model next. Upgrades reuse approved parts and recover missing layers from existing sources where possible. You can request either extension on its own. When both are selected, independent batches can run in parallel. The workflow exports one combined candidate for independent review and asks you to approve both sections in one step. For an in-place extension, approval archives the previous model and switches the local version. A separate edit keeps the original in its own directory. Pending reviews remain open until you respond.
 
 To return a candidate, describe the expression or gesture, which side is affected and what should change. You can submit several corrections together. The workflow identifies the affected layers and checks their locks before editing. Color discrepancies use local adjustments. Review checks for an actual change. Updating the candidate or the original invalidates the old approval.
 

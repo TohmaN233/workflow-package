@@ -1,14 +1,16 @@
-# Live2D Character Factory 3.8.0 for Cindy
+# Live2D Character Factory 3.8.4 for Cindy
 
 [中文](live2d-character-factory-cindy.zh-CN.md) · [Workflow bundle](../cindy/live2d-character-factory/live2d-character-factory.caw.json) · [Version and SHA-256](../cindy/catalog.json)
 
-Build a 4K full-body or bust Live2D model, add expressions and arm motions, or create a separate version with a revised face or outfit. Version 3.8.0 ships workflow revision 100 with 122 nodes, 179 edges, three lanes and 101 bundled files.
+Build a 4K full-body or bust Live2D model, add expressions and arm motions, or create a separate version with a revised face or outfit. Version 3.8.4 ships workflow revision 104 with 122 nodes, 179 edges, three lanes and 102 bundled files.
 
-## Updating to 3.8.0
+## Updating to 3.8.4
 
-This bundle was imported on C(indy)AW 1.2.0. Wait until the workflow is idle before updating the plugin. Import the bundle, retain your local model bindings and sync the 3.8.0 toolkit during the environment check.
+Import the bundle in C(indy)AW, retain your local model bindings and sync the 3.8.4 toolkit during the environment check. Existing runs keep their original workflow revision.
 
 - **Keep the original.** Choose `modify_existing`, enter the approved character directory and specify which parts may change. A sibling directory gets a suffix such as `_Ver001`. Studio also displays the version. Approval applies only to the new version.
+- **Fit a new outfit.** For a long-sleeved design, choose `edit_scope=outfit` and `edit_method=redraw`, supply the reference and select the bodice plus both sleeve segments on each affected side. Set `edit_version` to a name such as `VerGALA` to distinguish this version in Studio. Hand poses keep their original palms and fingers.
+- **Check the armholes.** The planner records which sides require continuous opaque fabric in `closed_armholes` in `work/upgrade_plan.json`. Where the old torso would show through, the assembler lines the bodice with fabric from the same sleeve. Sheer fabric, bare shoulders and intentional openings stay open. For a notch confined to the upper sleeve, the workflow tries a local repair with existing fabric when safe.
 - **Check motion in both players.** Plan the boundaries between the torso, shoulders and sleeves before separating layers. Compare the resting pose, partial lift, peak and return. Check for shoulder drift, sleeve notches and stray lines moving with the upper arm. Finger repairs reuse the source plates. Review a closed fist, the V sign and individual finger control.
 - **Recover an interrupted edit.** Confirm the previous worker has stopped and verify the candidate, ticket and saved changes. Resume the original run at the interrupted node. Reuse verified finger alignment when available. The workflow allows up to 200 steps across batches and retains independent review and human approval.
 
@@ -18,9 +20,11 @@ This bundle was imported on C(indy)AW 1.2.0. Wait until the workflow is idle bef
 - **Costume layers.** Keep an independent vest in `jacket_torso` aligned with `upper_zone`. The cutter places it in front of `dress_bodice`. If it was omitted, a repair can use the bound artwork and its acceptance receipt, then check pixels, position, visibility and drawing order without buying another image.
 - **If originals keep arriving as JPEGs**, check that the art lane uses the intended Antigravity ACP plugin. Update that plugin and the [Antigravity CLI](https://antigravity.google/docs/cli/reference/) if outdated, then check the original file in a fresh session. A flattened preview alone cannot establish what the tool delivered.
 
-## Incremental review in 3.6.0
+## Incremental review
 
 The first independent review covers every comparison sheet. After a repair, the reviewer checks the reported area, related motions, changed evidence and full-body samples. For example, a right wrist repair brings back the right arm and two-hand motions. Changes to a left-hand image, expression label or related control also bring that group back into review.
+
+After a clothing or arm repair, check `visual_review.inspect` and `visual_review.reuse` in the candidate's `review.json`. If the rig, locked layers, controls and comparison sheets still match, the reviewer may reuse verified expression and blink results. Both players still get spot checks for the neutral face, blinking and gaze. Reviewers check the arms, joints, fingers and clothing overlaps in detail.
 
 Only explicit approvals for unchanged evidence from the same candidate carry over. Missing or mismatched review records and unclear repair scopes trigger a full review. Automated checks still cover both players, and you retain final approval.
 

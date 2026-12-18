@@ -11,16 +11,16 @@
       "id": "live2d-character-factory-v1",
       "name": "live2d-character-factory",
       "platform": "cindy",
-      "package_version": "3.8.0",
-      "workflow_revision": 100,
+      "package_version": "3.8.4",
+      "workflow_revision": 104,
       "format": "caw.workflow.bundle.v1",
       "path": "cindy/live2d-character-factory/live2d-character-factory.caw.json",
-      "file_sha256": "9d75fd83274d05708d33838bfad823125adaed05bd0fbe1b4413233abadc6297",
-      "file_bytes": 4717028,
+      "file_sha256": "d6e6e74dc55bd38903e3790813de9ab22ea7f337679edb434f304f55ec97317d",
+      "file_bytes": 4823182,
       "node_count": 122,
       "edge_count": 179,
       "lane_count": 3,
-      "bundled_asset_count": 101,
+      "bundled_asset_count": 102,
       "license": "AGPL-3.0",
       "upstream_projects": [
         {
@@ -68,8 +68,8 @@
         "bundled_toolkits": [
           {
             "id": "live2d_pipeline",
-            "target_subdir": "toolkits/live2d-pipeline-v3.8.0",
-            "file_count": 101
+            "target_subdir": "toolkits/live2d-pipeline-v3.8.4",
+            "file_count": 102
           }
         ],
         "runtime_tools": [
@@ -82,7 +82,7 @@
           "GEMINI_API_KEY or a private file supplied via gemini_env_file for gemini_batch_split"
         ]
       },
-      "release_notes": "3.8.0 adds independent versions for portrait, outfit and selected layer edits. The approved original stays in its own folder. Shoulder, sleeve and finger checks now cover motion in Web and PSD2Live. Interrupted finger repairs can reuse verified alignment data. The workflow retains human approval, rechecks changed and dependent views, and allows up to 200 steps across batches. Update the bundle and sync the versioned toolkit before starting a run."
+      "release_notes": "3.8.4 adds named outfit versions and fits sleeves to the existing arms while preserving the original hands. For opaque outfits, the assembler now lines closed armholes with fabric from the matching sleeve. Local sleeve repairs can reuse existing artwork. Verified face and blink reviews carry over when their evidence is unchanged. Both players still render the model for review and you retain final approval. Sync the 3.8.4 toolkit after updating."
     }
   ]
 }

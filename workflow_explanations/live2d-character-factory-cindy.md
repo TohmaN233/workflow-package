@@ -1,12 +1,17 @@
-# Live2D Character Factory 3.8.4 for Cindy
+# Live2D Character Factory 3.8.5 for Cindy
 
 [中文](live2d-character-factory-cindy.zh-CN.md) · [Workflow bundle](../cindy/live2d-character-factory/live2d-character-factory.caw.json) · [Version and SHA-256](../cindy/catalog.json)
 
-Build a 4K full-body or bust Live2D model, add expressions and arm motions, or create a separate version with a revised face or outfit. Version 3.8.4 ships workflow revision 104 with 122 nodes, 179 edges, three lanes and 102 bundled files.
+Build a 4K full-body or bust Live2D model, add expressions and arm motions, or create a separate version with a revised face or outfit. Version 3.8.5 ships workflow revision 105 with 122 nodes, 179 edges, three lanes and 102 bundled files.
 
-## Updating to 3.8.4
+## Updating to 3.8.5
 
-Import the bundle in C(indy)AW, retain your local model bindings and sync the 3.8.4 toolkit during the environment check. Existing runs keep their original workflow revision.
+Import the bundle in C(indy)AW and sync the 3.8.5 toolkit during the environment check. You can keep your existing model bindings. Lane 1 (art direction) recommends Gemini 4 Hydrogen (`gemini-4-hydrogen`, `xhigh`) on Antigravity ACP. Existing runs keep their original workflow revision.
+
+- **Check placement against the right reference.** Each drawing uses the current character's headshot, upper-body frame or full canvas. The comparison keeps transparent margins. When a reviewer flags a position, a fresh session can reassess the original drawing without seeing the earlier estimate or generating another image.
+- **Get a review alert.** Set `notify_session_id` to request one message if the final comparison exhausts the available candidates and the queue stops. Delivery requires access to the session tool. Subscribe to CAW's `run.settled` event to track other interruptions.
+
+## Editing an existing character
 
 - **Keep the original.** Choose `modify_existing`, enter the approved character directory and specify which parts may change. A sibling directory gets a suffix such as `_Ver001`. Studio also displays the version. Approval applies only to the new version.
 - **Fit a new outfit.** For a long-sleeved design, choose `edit_scope=outfit` and `edit_method=redraw`, supply the reference and select the bodice plus both sleeve segments on each affected side. Set `edit_version` to a name such as `VerGALA` to distinguish this version in Studio. Hand poses keep their original palms and fingers.

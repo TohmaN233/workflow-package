@@ -11,12 +11,12 @@
       "id": "live2d-character-factory-v1",
       "name": "live2d-character-factory",
       "platform": "cindy",
-      "package_version": "3.8.4",
-      "workflow_revision": 104,
+      "package_version": "3.8.5",
+      "workflow_revision": 105,
       "format": "caw.workflow.bundle.v1",
       "path": "cindy/live2d-character-factory/live2d-character-factory.caw.json",
-      "file_sha256": "d6e6e74dc55bd38903e3790813de9ab22ea7f337679edb434f304f55ec97317d",
-      "file_bytes": 4823182,
+      "file_sha256": "0ca7a505065d8e3d36d723a641b61e21577e371b231bca1df1b26c3dfa1c49a3",
+      "file_bytes": 4851676,
       "node_count": 122,
       "edge_count": 179,
       "lane_count": 3,
@@ -68,7 +68,7 @@
         "bundled_toolkits": [
           {
             "id": "live2d_pipeline",
-            "target_subdir": "toolkits/live2d-pipeline-v3.8.4",
+            "target_subdir": "toolkits/live2d-pipeline-v3.8.5",
             "file_count": 102
           }
         ],
@@ -82,7 +82,7 @@
           "GEMINI_API_KEY or a private file supplied via gemini_env_file for gemini_batch_split"
         ]
       },
-      "release_notes": "3.8.4 adds named outfit versions and fits sleeves to the existing arms while preserving the original hands. For opaque outfits, the assembler now lines closed armholes with fabric from the matching sleeve. Local sleeve repairs can reuse existing artwork. Verified face and blink reviews carry over when their evidence is unchanged. Both players still render the model for review and you retain final approval. Sync the 3.8.4 toolkit after updating."
+      "release_notes": "3.8.5 checks each drawing against its own reference frame and preserves transparent margins. A fresh review can reconsider an existing drawing without inheriting an earlier coordinate estimate or requesting another image. Set notify_session_id for a best-effort alert when final selection exhausts the available artwork. Lane 1 recommends Gemini 4 Hydrogen with xhigh effort on Antigravity ACP. Keep local bindings and sync the 3.8.5 toolkit after updating."
     }
   ]
 }

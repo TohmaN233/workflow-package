@@ -1,13 +1,16 @@
-# Live2D Character Factory 3.8.5 for Cindy
+# Live2D Character Factory 3.8.6 for Cindy
 
 [中文](live2d-character-factory-cindy.zh-CN.md) · [Workflow bundle](../cindy/live2d-character-factory/live2d-character-factory.caw.json) · [Version and SHA-256](../cindy/catalog.json)
 
-Build a 4K full-body or bust Live2D model, add expressions and arm motions, or create a separate version with a revised face or outfit. Version 3.8.5 ships workflow revision 105 with 122 nodes, 179 edges, three lanes and 102 bundled files.
+Build a 4K full-body or bust Live2D model, add expressions and arm motions, or create a separate version with a revised face or outfit. Version 3.8.6 ships workflow revision 107 with 123 nodes, 181 edges, three lanes and 104 bundled files.
 
-## Updating to 3.8.5
+## Updating to 3.8.6
 
-Import the bundle in C(indy)AW and sync the 3.8.5 toolkit during the environment check. You can keep your existing model bindings. Lane 1 (art direction) recommends Gemini 4 Hydrogen (`gemini-4-hydrogen`, `xhigh`) on Antigravity ACP. Existing runs keep their original workflow revision.
+Import the bundle in C(indy)AW and sync the 3.8.6 toolkit during the environment check. You can keep your existing model bindings. Lane 1 (art direction) recommends Gemini 4 Hydrogen (`gemini-4-hydrogen`, `xhigh`) on Antigravity ACP. Existing runs keep their original workflow revision.
 
+- **Recover stalled base repairs with a trial recut.** When a new character's first independent review finds a layer, shoulder or hip issue and both engineering and local pixel repairs stall, the workflow runs one isolated trial recut from the same repair ticket and accepted artwork. It recuts the model only when every requested target changes as expected and passes pixel checks, then compares both builds before dual-player export, independent review and human approval.
+- **Cleaner open-jacket, collar and short-hair geometry.** Zoned headshots verify crown, chin and accessory coordinates. For an open jacket over a crewneck, the cutter distinguishes the jacket collar from the inner neckline, measures neck width from the approved silhouette, separates long-sleeve shoulder peaks from the inner layer and cleanly separates short-jacket hems from trousers. For short hair with exposed ears and no rear-hair insert, Web nine-direction head turns compensate ear and cheek parallax while review checks yaw-plus-pitch transitions.
+- **Measured inward swing for fitted unsplit long sleeves.** For unsplit long sleeves whose shoulder cap was adjusted, Studio computes the Web inward swing angle from each sleeve's own outer edge slope while keeping outward swing and split arms unchanged. Shoulder repairs verify the binding, explicit redraws still require matching pixel changes and dual-player review checks whether inward swing kinks the upper-arm outer contour.
 - **Check placement against the right reference.** Each drawing uses the current character's headshot, upper-body frame or full canvas. The comparison keeps transparent margins. When a reviewer flags a position, a fresh session can reassess the original drawing without seeing the earlier estimate or generating another image.
 - **Get a review alert.** Set `notify_session_id` to request one message if the final comparison exhausts the available candidates and the queue stops. Delivery requires access to the session tool. Subscribe to CAW's `run.settled` event to track other interruptions.
 

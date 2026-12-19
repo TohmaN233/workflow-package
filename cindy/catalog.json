@@ -11,16 +11,16 @@
       "id": "live2d-character-factory-v1",
       "name": "live2d-character-factory",
       "platform": "cindy",
-      "package_version": "3.8.5",
-      "workflow_revision": 105,
+      "package_version": "3.8.6",
+      "workflow_revision": 107,
       "format": "caw.workflow.bundle.v1",
       "path": "cindy/live2d-character-factory/live2d-character-factory.caw.json",
-      "file_sha256": "0ca7a505065d8e3d36d723a641b61e21577e371b231bca1df1b26c3dfa1c49a3",
-      "file_bytes": 4851676,
-      "node_count": 122,
-      "edge_count": 179,
+      "file_sha256": "eb9324b79728a1e2de41a36820ee3923bdb3b39b45e9e2aef69e06b2974f03dc",
+      "file_bytes": 4918895,
+      "node_count": 123,
+      "edge_count": 181,
       "lane_count": 3,
-      "bundled_asset_count": 102,
+      "bundled_asset_count": 104,
       "license": "AGPL-3.0",
       "upstream_projects": [
         {
@@ -68,8 +68,8 @@
         "bundled_toolkits": [
           {
             "id": "live2d_pipeline",
-            "target_subdir": "toolkits/live2d-pipeline-v3.8.5",
-            "file_count": 102
+            "target_subdir": "toolkits/live2d-pipeline-v3.8.6",
+            "file_count": 104
           }
         ],
         "runtime_tools": [
@@ -82,7 +82,7 @@
           "GEMINI_API_KEY or a private file supplied via gemini_env_file for gemini_batch_split"
         ]
       },
-      "release_notes": "3.8.5 checks each drawing against its own reference frame and preserves transparent margins. A fresh review can reconsider an existing drawing without inheriting an earlier coordinate estimate or requesting another image. Set notify_session_id for a best-effort alert when final selection exhausts the available artwork. Lane 1 recommends Gemini 4 Hydrogen with xhigh effort on Antigravity ACP. Keep local bindings and sync the 3.8.5 toolkit after updating."
+      "release_notes": "3.8.6 adds an isolated trial recut when both engineering and local pixel repairs stall during a new character's first base review, committing only when every requested target changes and passes pixel checks. The cutter verifies zoned head coordinates, distinguishes an open jacket collar from an inner crewneck, separates short-jacket hems from trousers, compensates Web nine-direction ear parallax for short hair and derives Web inward swing angles from outer sleeve slopes for fitted unsplit long sleeves. Keep local bindings and sync the 3.8.6 toolkit after updating."
     }
   ]
 }

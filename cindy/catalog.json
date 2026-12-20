@@ -11,16 +11,16 @@
       "id": "live2d-character-factory-v1",
       "name": "live2d-character-factory",
       "platform": "cindy",
-      "package_version": "3.8.7",
-      "workflow_revision": 114,
+      "package_version": "3.8.9",
+      "workflow_revision": 119,
       "format": "caw.workflow.bundle.v1",
       "path": "cindy/live2d-character-factory/live2d-character-factory.caw.json",
-      "file_sha256": "3d256217b93cbc73578dcfe3398a730fdb46757c1bf51bbf6c1c53844def053f",
-      "file_bytes": 5090571,
-      "node_count": 122,
-      "edge_count": 180,
+      "file_sha256": "5ebd835e70b41c1e8e8570ab75e4dbf1312d0017bc6b4673942ad9cf68e6f19c",
+      "file_bytes": 5204279,
+      "node_count": 128,
+      "edge_count": 202,
       "lane_count": 3,
-      "bundled_asset_count": 106,
+      "bundled_asset_count": 107,
       "license": "AGPL-3.0",
       "upstream_projects": [
         {
@@ -68,8 +68,8 @@
         "bundled_toolkits": [
           {
             "id": "live2d_pipeline",
-            "target_subdir": "toolkits/live2d-pipeline-v3.8.7",
-            "file_count": 106
+            "target_subdir": "toolkits/live2d-pipeline-v3.8.9",
+            "file_count": 107
           }
         ],
         "runtime_tools": [
@@ -82,7 +82,7 @@
           "GEMINI_API_KEY or a private file supplied via gemini_env_file for gemini_batch_split"
         ]
       },
-      "release_notes": "3.8.7 compares figure, arm and hand proportions with the approved reference. Hand repairs now preview both sides, fit curled fingers through the bend and switch methods on the same ticket when a first attempt stalls. The repair worker can use local tools or replace the affected drawing if needed. CAW handles pending reviews without a separate pre-gate message. Sync the 3.8.7 toolkit and keep your local model bindings."
+      "release_notes": "Version 3.8.9 keeps ears attached during head turns across hairstyles and compares 16 poses in Web and PSD2Live. Reviewers can check the head, shoulders and hair against the original at the same standing height. Repair workers check the active candidate path before editing. They can reuse verified cuts and completed diagnoses, or request a replacement for a missing detail. Sync the 3.8.9 toolkit and keep your local model bindings."
     }
   ]
 }

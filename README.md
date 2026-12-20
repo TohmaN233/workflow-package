@@ -25,4 +25,4 @@ The HTML/video package uses Main workers primarily to make comparisons with the 
 
 Original Skills are credited in the explanations; their license notices stay beside the packages and inside the bundles. Repository-authored documentation is [MIT licensed](LICENSE).
 
-Current packages: Codex HTML 1.1.5, README 1.0.1, Pi HTML 1.0.0 and Cindy Live2D Character Factory 3.8.7 (rev 114). The batch gallery shows the accepted same-source 0.5.3 Skill/Codex pair and a separate Pi three-page delivery; Pi is compared by output only.
+Current releases include Codex HTML 1.1.5, README 1.0.1, Pi HTML 1.0.0 and Cindy Live2D Character Factory 3.8.9 (rev 119). The batch gallery shows the accepted same-source 0.5.3 Skill/Codex pair and a separate Pi three-page delivery. Pi is compared by output only.

@@ -1,14 +1,16 @@
-# Live2D Character Factory 3.8.7 for Cindy
+# Live2D Character Factory 3.8.9 for Cindy
 
 [中文](live2d-character-factory-cindy.zh-CN.md) · [Workflow bundle](../cindy/live2d-character-factory/live2d-character-factory.caw.json) · [Version and SHA-256](../cindy/catalog.json)
 
-Build a 4K full-body or bust Live2D model, add expressions and arm motions, or create a separate version with a revised face or outfit. Version 3.8.7 ships workflow revision 114 with 122 nodes, 180 edges, three lanes and 106 bundled files.
+Build a 4K full-body or bust Live2D model, add expressions and arm motions, or create a separate version with a revised face or outfit. Version 3.8.9 ships workflow revision 119 with 128 nodes, 202 edges, three lanes and 107 bundled files.
 
-## Updating to 3.8.7
+## Updating to 3.8.9
 
-Import the bundle in C(indy)AW and sync the 3.8.7 toolkit during the environment check. You can keep your existing model bindings. Lane 1 (art direction) recommends Gemini 4 Hydrogen (`gemini-4-hydrogen`, `xhigh`) on Antigravity ACP. Existing runs keep their original workflow revision.
+Import the bundle in C(indy)AW and sync the 3.8.9 toolkit during the environment check. You can keep your existing model bindings. Lane 1 (art direction) recommends Gemini 4 Hydrogen (`gemini-4-hydrogen`, `xhigh`) on Antigravity ACP. Active runs retain their existing revision. When resuming an interrupted run, you can select the latest revision.
 
-- **Check proportions before review.** Compare the model with the approved figure at the same height. Check the chin, cuffs, fingertips and palm width against the reference. The comparison includes both Web and PSD2Live.
+- **Check ear movement.** The rig uses face dimensions to move separate ears for every hairstyle. After the first export and relevant repairs, compare 16 poses in `deliverables/ear_pairs.png` across Web and PSD2Live. Check partial turns, diagonals, body movement and the return to rest for gaps, double contours and excess skin. Report any hidden or unavailable views.
+- **Check proportions before review.** Compare the approved figure, Web and PSD2Live at the same height. Check the chin, shoulders, collar and hair silhouette in `head_shoulders.png`, then compare cuffs, fingertips and palm width.
+- **Reuse verified work.** When resuming a repair, the worker checks the current candidate folder and ticket before editing. After an export failure the workflow can reuse a verified cut when the ticket, source and parts still match. With intact artwork, check placement and binding first. New ear repair tickets track deformation changes. Independent review still uses the current rendered frames.
 - **Fit fingers through the bend.** The art brief specifies a front-facing little finger that follows the palm. A local preview compares the single curl, paired curl, V sign and fist. The fitter checks the knuckle end of the seam as well as the centre.
 - **Keep the repair on the same ticket.** If a method fails, the next step reuses the diagnosis and completed edits. It can reshape a cropped layer with local tools or redraw the affected pad through the selected image backend when anatomy is missing. Both players still go through independent review before human approval.
 - **Find pending decisions in CAW.** Open the CAW pending indicator or the task page to review a candidate. The workflow no longer sends a separate message before each approval gate.

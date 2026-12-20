@@ -25,4 +25,4 @@ HTML／视频包使用 Main worker，主要是为了便于和原 Skill 做对照
 
 说明中保留原 Skill 来源；原许可证放在安装包旁，并保留在包内。本仓库自写文档采用 [MIT 许可证](LICENSE)。
 
-当前 Codex HTML 包为 1.1.5、README 包为 1.0.1，Pi HTML 包为 1.0.0，Cindy Live2D 角色工厂包为 3.8.7（修订 114）。批量展示页包含同为 0.5.3 的 Skill / Codex 成品及独立的 Pi 三页；Pi 仅比较成品，不比较消耗。
+当前 Codex HTML 包为 1.1.5、README 包为 1.0.1，Pi HTML 包为 1.0.0，Cindy Live2D 角色工厂包为 3.8.9（修订 119）。批量展示页包含同为 0.5.3 的 Skill / Codex 成品及独立的 Pi 三页。Pi 仅比较成品，不比较消耗。

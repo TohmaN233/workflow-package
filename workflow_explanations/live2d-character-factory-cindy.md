@@ -1,12 +1,19 @@
-# Live2D Character Factory 3.8.9 for Cindy
+# Live2D Character Factory 3.9.0 for Cindy
 
 [中文](live2d-character-factory-cindy.zh-CN.md) · [Workflow bundle](../cindy/live2d-character-factory/live2d-character-factory.caw.json) · [Version and SHA-256](../cindy/catalog.json)
 
-Build a 4K full-body or bust Live2D model, add expressions and arm motions, or create a separate version with a revised face or outfit. Version 3.8.9 ships workflow revision 119 with 128 nodes, 202 edges, three lanes and 107 bundled files.
+Build a 4K full-body or bust Live2D model, add expressions and arm motions, or create a separate version with a revised face or outfit. Version 3.9.0 ships workflow revision 121 with 128 nodes, 202 edges, three lanes and 108 bundled files.
 
-## Updating to 3.8.9
+## Updating to 3.9.0
 
-Import the bundle in C(indy)AW and sync the 3.8.9 toolkit during the environment check. You can keep your existing model bindings. Lane 1 (art direction) recommends Gemini 4 Hydrogen (`gemini-4-hydrogen`, `xhigh`) on Antigravity ACP. Active runs retain their existing revision. When resuming an interrupted run, you can select the latest revision.
+Import the bundle in C(indy)AW and sync the 3.9.0 toolkit during the environment check. You can keep your existing model bindings. Lane 1 (art direction) recommends Gemini 4 Hydrogen (`gemini-4-hydrogen`, `xhigh`) on Antigravity ACP. Active runs retain their existing revision. When resuming an interrupted run, you can select the latest revision.
+
+- **Batch Gemini API requests.** With `gemini_batch_split`, ten uncached drawings can take three requests when both hands share artwork and the first delivery is complete. One atlas holds four expression details. The next request returns two separate pose references, and the third returns four separate hand views. Review each view by content and retry missing views individually. Asymmetric hands use separate batches for each side. Gemini ACP keeps its existing dispatch behavior.
+- **Compare raised and resting hands.** Check the relaxed hand, palm and back at a fixed zoom in `hand_size_pairs.png`. The `handProfiles` section of `paired_review.json` records wrist width, occupied palm width and visible area. A spread thumb contributes to the measured width. Check the wave, hand-over-heart pose and return for a projecting wrist edge, pinching or a sudden change in scale.
+- **Keep expressions in character.** Use the approved portrait and the age, mouth and makeup details in `style_anchor`. Natural lips use the neutral mouth’s line color. Explicit makeup choices take precedence. After changing a shared mouth layer, check every expression that uses it.
+- **Check run permissions.** Production nodes that work across directories request `global_readwrite` and `bypassPermissions` by default. The run and Cindy host still limit effective access. Independent review stays read-only and users retain approval decisions.
+
+## Additional review and repair guidance
 
 - **Check ear movement.** The rig uses face dimensions to move separate ears for every hairstyle. After the first export and relevant repairs, compare 16 poses in `deliverables/ear_pairs.png` across Web and PSD2Live. Check partial turns, diagonals, body movement and the return to rest for gaps, double contours and excess skin. Report any hidden or unavailable views.
 - **Check proportions before review.** Compare the approved figure, Web and PSD2Live at the same height. Check the chin, shoulders, collar and hair silhouette in `head_shoulders.png`, then compare cuffs, fingertips and palm width.

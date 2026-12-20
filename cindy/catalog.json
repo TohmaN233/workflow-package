@@ -11,16 +11,16 @@
       "id": "live2d-character-factory-v1",
       "name": "live2d-character-factory",
       "platform": "cindy",
-      "package_version": "3.8.9",
-      "workflow_revision": 119,
+      "package_version": "3.9.0",
+      "workflow_revision": 121,
       "format": "caw.workflow.bundle.v1",
       "path": "cindy/live2d-character-factory/live2d-character-factory.caw.json",
-      "file_sha256": "5ebd835e70b41c1e8e8570ab75e4dbf1312d0017bc6b4673942ad9cf68e6f19c",
-      "file_bytes": 5204279,
+      "file_sha256": "12a014568a8a0be6ab5af020b666d2a1baf5486d85cac80069a2604cfc4de782",
+      "file_bytes": 5264713,
       "node_count": 128,
       "edge_count": 202,
       "lane_count": 3,
-      "bundled_asset_count": 107,
+      "bundled_asset_count": 108,
       "license": "AGPL-3.0",
       "upstream_projects": [
         {
@@ -68,8 +68,8 @@
         "bundled_toolkits": [
           {
             "id": "live2d_pipeline",
-            "target_subdir": "toolkits/live2d-pipeline-v3.8.9",
-            "file_count": 107
+            "target_subdir": "toolkits/live2d-pipeline-v3.9.0",
+            "file_count": 108
           }
         ],
         "runtime_tools": [
@@ -82,7 +82,7 @@
           "GEMINI_API_KEY or a private file supplied via gemini_env_file for gemini_batch_split"
         ]
       },
-      "release_notes": "Version 3.8.9 keeps ears attached during head turns across hairstyles and compares 16 poses in Web and PSD2Live. Reviewers can check the head, shoulders and hair against the original at the same standing height. Repair workers check the active candidate path before editing. They can reuse verified cuts and completed diagnoses, or request a replacement for a missing detail. Sync the 3.8.9 toolkit and keep your local model bindings."
+      "release_notes": "Version 3.9.0 batches Gemini API pose references and hand views while keeping each returned image separately reviewable. Missing views can be retried individually. The new fit compares wrist and palm proportions against the resting hand, and expression lips follow the approved character design. Production agents request full write access within the run and host limits. Independent review and human approval remain in place. Sync the 3.9.0 toolkit and keep your local model bindings."
     }
   ]
 }

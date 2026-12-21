@@ -1,19 +1,23 @@
-# Live2D Character Factory 3.9.0 for Cindy
+# Live2D Character Factory 3.9.1 for Cindy
 
 [中文](live2d-character-factory-cindy.zh-CN.md) · [Workflow bundle](../cindy/live2d-character-factory/live2d-character-factory.caw.json) · [Version and SHA-256](../cindy/catalog.json)
 
-Build a 4K full-body or bust Live2D model, add expressions and arm motions, or create a separate version with a revised face or outfit. Version 3.9.0 ships workflow revision 121 with 128 nodes, 202 edges, three lanes and 108 bundled files.
+Build a 4K full-body or bust Live2D model, add expressions and arm motions, or create a separate version with a revised face, hairstyle or outfit. Version 3.9.1 ships workflow revision 128 with 134 nodes, 211 edges, three lanes and 108 bundled files.
 
-## Updating to 3.9.0
+## Updating to 3.9.1
 
-Import the bundle in C(indy)AW and sync the 3.9.0 toolkit during the environment check. You can keep your existing model bindings. Lane 1 (art direction) recommends Gemini 4 Hydrogen (`gemini-4-hydrogen`, `xhigh`) on Antigravity ACP. Active runs retain their existing revision. When resuming an interrupted run, you can select the latest revision.
+Import the bundle in C(indy)AW and sync the 3.9.1 toolkit during the environment check. You can keep your existing model bindings. Lane 1 (art direction) recommends Gemini 4 Hydrogen (`gemini-4-hydrogen`, `xhigh`) on Antigravity ACP. Active runs retain their existing revision. When resuming an interrupted run, you can select the latest revision.
+
+- **Bound automated repair loops.** Deterministic repair and fallback loops (`verify_base_repair`, `preflight_base_recut`, `stage3_cut_pixel_gate`, `stage4_build_export_gate`, `verify_master`, `check_edit_plan` and recovery gates) cap at five rounds. When `finish_base_repair` reports `blocked`, the `base_repair_blocked` gate halts immediately with the actual diagnosis instead of spinning. Verified cuts and exporter receipts carry through both trial and finish tickets.
+- **Generalize cutting and proof capture.** The 4K cutter handles asymmetric open-coat trousers and wider trouser cuffs over slim boots, preserves warm-iris upper lashes, adapts double-eyelid crease anchoring, widens arched brow search while removing pale desaturated skin halos, excludes warm eyeshadow from closed eyes, separates nose and closed-lip ROIs, fits open-mouth contours from actual art, preserves tapered long side hair, and relaxes inner-sleeve notch span limits while keeping the 10% pixel guard. Proportion proofs supersample PSD2Live renders cleanly, restore canvas dimensions in `finally`, and isolate hidden native canvases from Web captures.
+- **Support versioned head and hair redraws.** Scoped `modify_existing` redraws (`edit_scope=parts`, `edit_method=redraw`) now map `hair_bangs`, `hair_side_R/L`, `back_hair`, `ear_R/L`, `leg_R/L` and `body_inner` to their source sheets and copy `work/zone_refs/` into the forked version. Selective recuts lock `src_crown_y` to the approved anchor, skip SIFT hair dragging against the old hairstyle, avoid borrowing old master pixels onto redrawn facial parts, and omit expression overlays and non-rest hand poses from neutral avatars.
+
+## Additional review and repair guidance
 
 - **Batch Gemini API requests.** With `gemini_batch_split`, ten uncached drawings can take three requests when both hands share artwork and the first delivery is complete. One atlas holds four expression details. The next request returns two separate pose references, and the third returns four separate hand views. Review each view by content and retry missing views individually. Asymmetric hands use separate batches for each side. Gemini ACP keeps its existing dispatch behavior.
 - **Compare raised and resting hands.** Check the relaxed hand, palm and back at a fixed zoom in `hand_size_pairs.png`. The `handProfiles` section of `paired_review.json` records wrist width, occupied palm width and visible area. A spread thumb contributes to the measured width. Check the wave, hand-over-heart pose and return for a projecting wrist edge, pinching or a sudden change in scale.
 - **Keep expressions in character.** Use the approved portrait and the age, mouth and makeup details in `style_anchor`. Natural lips use the neutral mouth’s line color. Explicit makeup choices take precedence. After changing a shared mouth layer, check every expression that uses it.
 - **Check run permissions.** Production nodes that work across directories request `global_readwrite` and `bypassPermissions` by default. The run and Cindy host still limit effective access. Independent review stays read-only and users retain approval decisions.
-
-## Additional review and repair guidance
 
 - **Check ear movement.** The rig uses face dimensions to move separate ears for every hairstyle. After the first export and relevant repairs, compare 16 poses in `deliverables/ear_pairs.png` across Web and PSD2Live. Check partial turns, diagonals, body movement and the return to rest for gaps, double contours and excess skin. Report any hidden or unavailable views.
 - **Check proportions before review.** Compare the approved figure, Web and PSD2Live at the same height. Check the chin, shoulders, collar and hair silhouette in `head_shoulders.png`, then compare cuffs, fingertips and palm width.

@@ -1,19 +1,23 @@
-# Cindy 版 Live2D 角色工厂 3.9.0
+# Cindy 版 Live2D 角色工厂 3.9.1
 
 [English](live2d-character-factory-cindy.md) · [工作流包](../cindy/live2d-character-factory/live2d-character-factory.caw.json) · [版本与 SHA-256](../cindy/catalog.json)
 
-从立绘制作 4K 全身或半身 Live2D 角色，也可以给现有角色增加表情、动作，或单独制作改脸、换装版本。3.9.0 对应工作流修订 121，包含 128 个节点、202 条连接、3 条泳道和 108 个内嵌文件。
+从立绘制作 4K 全身或半身 Live2D 角色，也可以给现有角色增加表情、动作，或单独制作改脸、换发型、换装版本。3.9.1 对应工作流修订 128，包含 134 个节点、211 条连接、3 条泳道和 108 个内嵌文件。
 
-## 更新到 3.9.0
+## 更新到 3.9.1
 
-在 C(indy)AW 中导入工作流，在环境检查中同步 3.9.0 工具文件。更新时可以保留本机模型绑定。负责美术的 Lane 1 推荐使用 Antigravity ACP 的 Gemini 4 Hydrogen（`gemini-4-hydrogen`），推理强度为 `xhigh`。正在执行的运行保留原修订。中断后可在续跑时选择最新版。
+在 C(indy)AW 中导入工作流，在环境检查中同步 3.9.1 工具文件。更新时可以保留本机模型绑定。负责美术的 Lane 1 推荐使用 Antigravity ACP 的 Gemini 4 Hydrogen（`gemini-4-hydrogen`），推理强度为 `xhigh`。正在执行的运行保留原修订。中断后可在续跑时选择最新版。
+
+- **自动化返修设上限并即时止损。** 确定性返修与兜底循环（如 `verify_base_repair`、`preflight_base_recut`、`stage3_cut_pixel_gate`、`stage4_build_export_gate`、`verify_master`、`check_edit_plan` 及恢复节点）统一限制最多 5 轮。当 `finish_base_repair` 明确回报 `blocked` 时，由 `base_repair_blocked` 节点立刻停止并展示真实诊断，避免反复空转；试切单与完结单都会记录 `verified_cut` 与 `verified_exporter` 回执。
+- **泛化切图规则并消除双端抓图串扰。** 4K 切图器完善了敞开风衣配长裤（不对称下摆、敞口中心通道与宽裤脚覆靴口）、暖色虹膜上睫毛、高挑拱眉与去浅肤色灰边、闭眼暖眼影排除、鼻唇严格分界、实测张嘴轮廓、细长侧发发梢及上臂内缘补齐窗口；比例对照图将 PSD2Live 渲染超采样至 1800px 并在 `finally` 还原画布尺寸，同时 Web 抓图显式排除隐藏原生画布，防止串帧。
+- **支持版本化换头脸与换发型。** `modify_existing` 的指定部件补画（`edit_scope=parts`、`edit_method=redraw`）现已补全 `hair_bangs`、`hair_side_R/L`、`back_hair`、`ear_R/L`、`leg_R/L` 与 `body_inner` 的源图映射，派生独立版本时一并拷贝 `work/zone_refs/`；定向重切会锁定原 `src_crown_y` 头身基准、跳过针对旧发型的 SIFT 拖拽、避免把旧主图像素抄到新脸部位，并在生成中性头像时自动跳过表情叠层与非静息手势层，完整继承原角色的身体、动作、表情与开关。
+
+## 其他验收与返修要点
 
 - **合并 Gemini API 请求。** 选择 `gemini_batch_split` 后，若左右手共用画稿、没有缓存且首轮返回齐全，10 份素材可分 3 次请求。四个表情细节合用一张图集，两张姿势参考同批返回，四张手型图再同批返回。姿势和手型逐张核对，按实际内容归位，缺图单独补。左右手独立绘制时分侧请求。订阅版 Gemini ACP 的派单方式不变。
 - **对照抬手和垂手。** 在 `hand_size_pairs.png` 中以同一倍率查看垂手、掌心和手背。结合 `paired_review.json` 的 `handProfiles` 核对腕宽、掌部覆盖宽度和面积。张开的拇指会增加覆盖宽度。再看挥手、抚胸和回位，检查袖口到掌根有无凸角、突然变细或大小跳变。
 - **让表情保留角色气质。** 参照定稿及 `style_anchor` 的年龄、嘴部和妆容描述设计唇线。自然唇色沿用中性口型的线色，明确指定的唇妆照常保留。修订共用口型后，复看所有使用它的表情。
 - **核对运行权限。** 需要跨目录读写的制作节点默认请求 `global_readwrite` 和 `bypassPermissions`，实际权限受本次运行和 Cindy 宿主上限约束。独立复审保持只读，人工验收仍由用户决定。
-
-## 其他验收与返修要点
 
 - **检查转头时耳朵是否贴合。** 所有发型都按脸部尺寸计算独立耳片的跟随。初次装配及相关返修后，在 `deliverables/ear_pairs.png` 对照 Web 和 PSD2Live 的 16 组姿态。检查转头中段、斜转、身体侧移和回位，留意耳根漏缝、双线和多余肤色。遮挡或缺失的角度要标明。
 - **先核对人物比例。** 将定稿、Web 和 PSD2Live 画面按相同身高对齐。用 `head_shoulders.png` 核对下巴、肩线、领口及头发轮廓，再比较袖口、指尖和掌宽。

@@ -11,14 +11,14 @@
       "id": "live2d-character-factory-v1",
       "name": "live2d-character-factory",
       "platform": "cindy",
-      "package_version": "3.9.0",
-      "workflow_revision": 121,
+      "package_version": "3.9.1",
+      "workflow_revision": 128,
       "format": "caw.workflow.bundle.v1",
       "path": "cindy/live2d-character-factory/live2d-character-factory.caw.json",
-      "file_sha256": "12a014568a8a0be6ab5af020b666d2a1baf5486d85cac80069a2604cfc4de782",
-      "file_bytes": 5264713,
-      "node_count": 128,
-      "edge_count": 202,
+      "file_sha256": "e2fae4ef3364153ba74296556c604ee4ce3a50e1caeec559e2d302a62f2f9f0b",
+      "file_bytes": 5331393,
+      "node_count": 134,
+      "edge_count": 211,
       "lane_count": 3,
       "bundled_asset_count": 108,
       "license": "AGPL-3.0",
@@ -68,7 +68,7 @@
         "bundled_toolkits": [
           {
             "id": "live2d_pipeline",
-            "target_subdir": "toolkits/live2d-pipeline-v3.9.0",
+            "target_subdir": "toolkits/live2d-pipeline-v3.9.1",
             "file_count": 108
           }
         ],
@@ -82,7 +82,7 @@
           "GEMINI_API_KEY or a private file supplied via gemini_env_file for gemini_batch_split"
         ]
       },
-      "release_notes": "Version 3.9.0 batches Gemini API pose references and hand views while keeping each returned image separately reviewable. Missing views can be retried individually. The new fit compares wrist and palm proportions against the resting hand, and expression lips follow the approved character design. Production agents request full write access within the run and host limits. Independent review and human approval remain in place. Sync the 3.9.0 toolkit and keep your local model bindings."
+      "release_notes": "Version 3.9.1 caps automated deterministic repair loops at five rounds and stops immediately with diagnostics when a base repair reports blocked. It generalizes cutting for open-coat trousers, warm-iris upper lashes, arched brows, closed-eye shading, nose/mouth boundaries, tapered side hair and inner sleeve contours, fixes Web-versus-PSD2Live canvas interference in proportion proofs, and completes versioned head and hair redraws (mapping bangs, side hair, rear hair and ears, copying zone_refs, preserving crown scale and excluding expression overlays from neutral avatars). Sync the 3.9.1 toolkit and keep your local model bindings."
     }
   ]
 }

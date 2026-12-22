@@ -2,15 +2,16 @@
 
 [中文](live2d-character-factory-cindy.zh-CN.md) · [Workflow bundle](../cindy/live2d-character-factory/live2d-character-factory.caw.json) · [Version and SHA-256](../cindy/catalog.json)
 
-Build a 4K full-body or bust Live2D model, add expressions and arm motions, or create a separate version with a revised face, hairstyle or outfit. Version 3.9.1 ships workflow revision 128 with 134 nodes, 211 edges, three lanes and 108 bundled files.
+Build a 4K full-body or bust Live2D model from a portrait, add expressions and arm motions, or create a separate version with a different face, hairstyle or outfit.
 
 ## Updating to 3.9.1
 
-Import the bundle in C(indy)AW and sync the 3.9.1 toolkit during the environment check. You can keep your existing model bindings. Lane 1 (art direction) recommends Gemini 4 Hydrogen (`gemini-4-hydrogen`, `xhigh`) on Antigravity ACP. Active runs retain their existing revision. When resuming an interrupted run, you can select the latest revision.
+If you already have 3.9.1, check the catalog for an updated bundle. If no update appears, download the JSON above and import it in C(indy)AW. Keep your local model bindings and sync the bundled toolkit during the environment check. Active runs keep their original workflow. You can select the updated workflow when resuming an interrupted run.
 
-- **Bound automated repair loops.** Deterministic repair and fallback loops (`verify_base_repair`, `preflight_base_recut`, `stage3_cut_pixel_gate`, `stage4_build_export_gate`, `verify_master`, `check_edit_plan` and recovery gates) cap at five rounds. When `finish_base_repair` reports `blocked`, the `base_repair_blocked` gate halts immediately with the actual diagnosis instead of spinning. Verified cuts and exporter receipts carry through both trial and finish tickets.
-- **Generalize cutting and proof capture.** The 4K cutter handles asymmetric open-coat trousers and wider trouser cuffs over slim boots, preserves warm-iris upper lashes, adapts double-eyelid crease anchoring, widens arched brow search while removing pale desaturated skin halos, excludes warm eyeshadow from closed eyes, separates nose and closed-lip ROIs, fits open-mouth contours from actual art, preserves tapered long side hair, and relaxes inner-sleeve notch span limits while keeping the 10% pixel guard. Proportion proofs supersample PSD2Live renders cleanly, restore canvas dimensions in `finally`, and isolate hidden native canvases from Web captures.
-- **Support versioned head and hair redraws.** Scoped `modify_existing` redraws (`edit_scope=parts`, `edit_method=redraw`) now map `hair_bangs`, `hair_side_R/L`, `back_hair`, `ear_R/L`, `leg_R/L` and `body_inner` to their source sheets and copy `work/zone_refs/` into the forked version. Selective recuts lock `src_crown_y` to the approved anchor, skip SIFT hair dragging against the old hairstyle, avoid borrowing old master pixels onto redrawn facial parts, and omit expression overlays and non-rest hand poses from neutral avatars.
+- **Target the missing artwork.** When the source lacks a required detail, the workflow sends just that sheet to the artist. It skips the second local repair attempt and trial cut. Alignment, masking and seam defects still use the existing artwork. Deterministic repair loops have a five-round limit and report unresolved dependencies.
+- **Preserve the hairstyle.** Both queued and direct requests follow each side of the approved portrait. Jaw-shadow cleanup preserves faint strands outside the affected edge. A separate hairstyle version retains the original crown scale and placement references.
+- **Review the moving model.** Reviewers check the assembled Web and PSD2Live views at playback scale. Isolated layers help locate a visible defect. A hidden contour alone does not trigger a redraw.
+- **Keep poses on model.** New pose references carry over the character’s age, build and head-to-body proportions. Sleeve checks distinguish a stray edge from a designed opening. Gemini API requests use supported aspect ratios for two-cell sheets.
 
 ## Additional review and repair guidance
 

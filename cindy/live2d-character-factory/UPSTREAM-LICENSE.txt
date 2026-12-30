@@ -15,7 +15,7 @@ and integrates two upstream open-source projects:
 2. tsunehimatoi/psd2live
    - Repository: https://github.com/tsunehimatoi/psd2live
    - License: GNU General Public License v3.0 (GPL-3.0)
-   - Distribution: Official portable binaries (v3.9.1) are NOT bundled in this JSON;
+   - Distribution: Official headless binaries (v4.1.4) are NOT bundled in this JSON;
      Stage 0 fetches them directly from upstream GitHub Releases on demand.
 
 ---------------------------------------------------------------------------
@@ -40,7 +40,7 @@ This standalone Live2D production pipeline (`live2d-pipeline`) builds upon and i
 - **Repository**: https://github.com/tsunehimatoi/psd2live
 - **License**: GNU General Public License v3.0 (`GPL-3.0`)
 - **What we build on**:
-  - Official PSD2Live v3.9.1+ headless MCP server (`--mcp-stdio`), auto-rigging modifier stack, native `layer_set_variant` / `expression_create` single-`.moc3` toggle switches, `project_reload_psd` hot-reload, fixed-camera `view_render_poses`, Cubism `.moc3` / `.cmo3` / `.physics3.json` export, standalone WASM Web player export, and MP4 animation rendering.
+  - Official PSD2Live CLI and HTTP MCP server (4.1.4 for new downloads), auto-rigging modifier stack, native `layer_set_variant` / `expression_create` single-`.moc3` toggle switches, `project_reload_psd` hot-reload, fixed-camera `view_render_poses`, Cubism `.moc3` / `.cmo3` / `.physics3.json` export, standalone WASM Web player export, and MP4 animation rendering.
   - PSD layer naming specification (`docs/zh/spec/PSD_LAYER_SPEC.md`) and Layout manifest specification (`docs/zh/spec/LAYOUT_MANIFEST.md`).
   - Official releases are fetched directly from upstream GitHub Releases on demand by `scripts/bootstrap.py` rather than redistributed inside workflow JSON files.
 

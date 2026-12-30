@@ -1,12 +1,16 @@
-# Cindy 版 Live2D 角色工厂 3.9.1
+# Cindy 版 Live2D 角色工厂 3.9.2
 
 [English](live2d-character-factory-cindy.md) · [工作流包](../cindy/live2d-character-factory/live2d-character-factory.caw.json) · [版本与 SHA-256](../cindy/catalog.json)
 
 从立绘制作 4K 全身或半身 Live2D 角色，也可以给已有角色增加表情和动作，或单独制作改脸、换发型、换装版本。
 
-## 更新到 3.9.1
+## 更新到 3.9.2
 
-已经安装 3.9.1 的用户可以先检查目录更新。如果没有提示，请下载上方工作流包，在 C(indy)AW 中导入并保留本机模型绑定，再到环境检查中同步工具包。运行中的任务会沿用原工作流。中断后续跑时可以选择最新版。
+在 CAW 检查更新，选择 3.9.2，并在环境检查中同步工具包。更新会保留本机模型绑定。运行中的任务仍用原工作流。若大型工具包校验出现参数过长错误，请将 CAW 更新至 1.3.1 或更高版本。
+
+FFmpeg 放在所选 Python 解释器旁即可，无需激活虚拟环境。macOS 可直接使用已安装的 PSD2Live.app。自动安装会按系统和架构下载 PSD2Live 4.1.4 无界面版并校验 SHA-256。续做旧工程时请保留原运行环境和算法插件，并检查 Web 导出报告中的 `losses`。
+
+## 3.9.1 的改进
 
 - **只补缺失的原画。** 确认原图缺少必要细节后，直接把对应素材交给美术补画，跳过第二次局部修复和隔离试切。对位、遮挡和接缝问题仍优先用已有素材处理。自动校验返修最多循环五轮，无法继续时显示具体原因。
 - **按定稿保留发型。** 队列派单和直接出图都会分别参考左右两侧的发型。清理下颌阴影时保留处理范围外的浅色细发。独立换发版本沿用原头顶位置和比例基准。
@@ -56,7 +60,7 @@
 
 1. 在 Cindy 中启用 C(indy)AW（`c-agent-workflow`）。下载上面的 JSON，导入工作流。已有安装可以通过目录更新并保留本机绑定。
 2. 为美术、工程、独立审阅分别选择可用模型。默认美术路线需要带内置生图的 Antigravity Gemini ACP，审阅模型需能读图。便携包不含本机模型绑定、私有路径、密钥或角色素材。
-3. 在 CAW 检查运行环境。需要 Python 3.10+、Pillow、NumPy、SciPy、psd-tools、FFmpeg 和用于画面对照的 Chrome、Edge 或 Chromium。OpenCV 用于图层配准、手部装配与画面检查。按需获取 PSD2Live v3.9.1。包中附有编译好的 CAW Studio 与对应源码，常规运行无需克隆上游 Studio 或安装 Node.js。
+3. 在 CAW 检查运行环境。需要 Python 3.10+、Pillow、NumPy、SciPy、psd-tools、FFmpeg 和用于画面对照的 Chrome、Edge 或 Chromium。OpenCV 用于图层配准、手部装配与画面检查。可复用已安装的 PSD2Live，或按需下载 4.1.4。包中附有编译好的 CAW Studio 与对应源码，常规运行无需克隆上游 Studio 或安装 Node.js。
 
 ## 选择任务
 

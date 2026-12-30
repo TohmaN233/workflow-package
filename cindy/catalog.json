@@ -11,12 +11,12 @@
       "id": "live2d-character-factory-v1",
       "name": "live2d-character-factory",
       "platform": "cindy",
-      "package_version": "3.9.1",
-      "workflow_revision": 137,
+      "package_version": "3.9.2",
+      "workflow_revision": 138,
       "format": "caw.workflow.bundle.v1",
       "path": "cindy/live2d-character-factory/live2d-character-factory.caw.json",
-      "file_sha256": "5adf7ba651423e7b637de137fd7b1b8a127c0d59fba0a1797de7e90aa781ae4c",
-      "file_bytes": 5367543,
+      "file_sha256": "abdadceb41382d946dc583fe8189f05d81aae0f3918c3b01a868ba8ac524789b",
+      "file_bytes": 5378110,
       "node_count": 135,
       "edge_count": 213,
       "lane_count": 3,
@@ -32,7 +32,7 @@
         {
           "name": "tsunehimatoi/psd2live",
           "repository": "https://github.com/tsunehimatoi/psd2live",
-          "release": "v3.9.1",
+          "release": "v4.1.4",
           "license": "GPL-3.0 (fetched on demand from upstream GitHub Releases)"
         },
         {
@@ -68,13 +68,13 @@
         "bundled_toolkits": [
           {
             "id": "live2d_pipeline",
-            "target_subdir": "toolkits/live2d-pipeline-v3.9.1",
+            "target_subdir": "toolkits/live2d-pipeline-v3.9.2",
             "file_count": 108
           }
         ],
         "runtime_tools": [
           "Chrome / Edge / Chromium for headless WebGL2 review",
-          "PSD2Live v3.9.1 for native exports, downloaded on demand",
+          "PSD2Live for native exports. Reuses installed runtimes or downloads the verified 4.1.4 headless package on demand.",
           "Select one available image provider. Gemini ACP is the default. The Gemini batch API, built-in GPT image generation, OpenAI API, connected media providers and explicit chroma keying are also supported."
         ],
         "optional_python_packages": [],
@@ -82,7 +82,7 @@
           "GEMINI_API_KEY or a private file supplied via gemini_env_file for gemini_batch_split"
         ]
       },
-      "release_notes": "3.9.1 sends confirmed missing artwork directly to targeted redraw. Local fixes still use existing layers. Hair follows each side of the portrait, and jaw cleanup preserves faint strands. Reviewers check visible defects in Web and PSD2Live playback. Sync the updated 3.9.1 toolkit and retain local model bindings."
+      "release_notes": "3.9.2 finds FFmpeg beside the selected Python interpreter without activating the virtual environment. It detects macOS PSD2Live.app bundles and uses checksum-verified PSD2Live 4.1.4 headless downloads for macOS, Windows and Linux on arm64 and x64. Web exports report lost features. Keep the original runtime and plugins for existing PSD2Live projects. CAW 1.3.1 fixes large toolkit checks."
     }
   ]
 }

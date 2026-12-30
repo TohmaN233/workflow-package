@@ -1,12 +1,16 @@
-# Live2D Character Factory 3.9.1 for Cindy
+# Live2D Character Factory 3.9.2 for Cindy
 
 [中文](live2d-character-factory-cindy.zh-CN.md) · [Workflow bundle](../cindy/live2d-character-factory/live2d-character-factory.caw.json) · [Version and SHA-256](../cindy/catalog.json)
 
 Build a 4K full-body or bust Live2D model from a portrait, add expressions and arm motions, or create a separate version with a different face, hairstyle or outfit.
 
-## Updating to 3.9.1
+## Updating to 3.9.2
 
-If you already have 3.9.1, check the catalog for an updated bundle. If no update appears, download the JSON above and import it in C(indy)AW. Keep your local model bindings and sync the bundled toolkit during the environment check. Active runs keep their original workflow. You can select the updated workflow when resuming an interrupted run.
+In CAW, check for updates, select 3.9.2 and sync the toolkit in the environment check. Your local model bindings stay in place. Active runs keep their original workflow. If a large toolkit triggers an argument length error, update CAW to 1.3.1 or later.
+
+FFmpeg can sit beside the selected Python interpreter without activating the virtual environment. On macOS the workflow recognizes an installed PSD2Live.app. Automatic installation downloads PSD2Live 4.1.4 headless for your OS and architecture and verifies its SHA-256. For older projects keep the original runtime and algorithm plugins and check `losses` in the Web export report.
+
+## Changes in 3.9.1
 
 - **Target the missing artwork.** When the source lacks a required detail, the workflow sends just that sheet to the artist. It skips the second local repair attempt and trial cut. Alignment, masking and seam defects still use the existing artwork. Deterministic repair loops have a five-round limit and report unresolved dependencies.
 - **Preserve the hairstyle.** Both queued and direct requests follow each side of the approved portrait. Jaw-shadow cleanup preserves faint strands outside the affected edge. A separate hairstyle version retains the original crown scale and placement references.
@@ -56,7 +60,7 @@ Independent batches with confirmed corrections can use two lanes in the original
 
 1. Enable C(indy)AW (`c-agent-workflow`) in Cindy. Download the JSON above and import it. Existing installations can update from the catalog and retain local model bindings.
 2. Choose models for art direction, engineering and independent visual review. The default art route needs Antigravity Gemini ACP with built-in image generation. The reviewer must be able to inspect images. The bundle excludes personal model routes, local paths, credentials and character art.
-3. Run the CAW environment check. The pipeline uses Python 3.10+, Pillow, NumPy, SciPy, psd-tools, FFmpeg and Chrome, Edge or Chromium for visual comparisons. OpenCV handles layer registration, hand fitting and visual checks. PSD2Live v3.9.1 is fetched when needed. CAW Studio ships prebuilt with its corresponding sources. Normal use requires neither a checkout of the upstream Studio nor a Node.js installation.
+3. Run the CAW environment check. The pipeline uses Python 3.10+, Pillow, NumPy, SciPy, psd-tools, FFmpeg and Chrome, Edge or Chromium for visual comparisons. OpenCV handles layer registration, hand fitting and visual checks. CAW reuses installed PSD2Live runtimes or downloads 4.1.4 on demand. CAW Studio ships prebuilt with its corresponding sources. Normal use requires neither a checkout of the upstream Studio nor a Node.js installation.
 
 ## Choose a task
 

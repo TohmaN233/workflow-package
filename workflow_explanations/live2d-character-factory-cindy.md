@@ -1,12 +1,16 @@
-# Live2D Character Factory 3.9.2 for Cindy
+# Live2D Character Factory 3.9.3 for Cindy
 
 [中文](live2d-character-factory-cindy.zh-CN.md) · [Workflow bundle](../cindy/live2d-character-factory/live2d-character-factory.caw.json) · [Version and SHA-256](../cindy/catalog.json)
 
 Build a 4K full-body or bust Live2D model from a portrait, add expressions and arm motions, or create a separate version with a different face, hairstyle or outfit.
 
-## Updating to 3.9.2
+## Updating to 3.9.3
 
-In CAW, check for updates, select 3.9.2 and sync the toolkit in the environment check. Your local model bindings stay in place. Active runs keep their original workflow. If a large toolkit triggers an argument length error, update CAW to 1.3.1 or later.
+In CAW, check for updates, select 3.9.3 and sync the toolkit in the environment check. Your local model bindings stay in place. Active runs keep their original workflow. If a large toolkit triggers an argument length error, update CAW to 1.3.1 or later.
+
+The cutter measures each iris and lid separately and keeps the lip outline and teeth from the speaking expression. Headwear follows the fitted head, and continuous leg pixels remain visible below short skirts. Gemini batch repairs reuse matching sheets in `sheets/` and `sheets/head_verified/`. Individually accepted images still require their receipts.
+
+## Environment changes in 3.9.2
 
 FFmpeg can sit beside the selected Python interpreter without activating the virtual environment. On macOS the workflow recognizes an installed PSD2Live.app. Automatic installation downloads PSD2Live 4.1.4 headless for your OS and architecture and verifies its SHA-256. For older projects keep the original runtime and algorithm plugins and check `losses` in the Web export report.
 

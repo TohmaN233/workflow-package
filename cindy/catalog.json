@@ -11,12 +11,12 @@
       "id": "live2d-character-factory-v1",
       "name": "live2d-character-factory",
       "platform": "cindy",
-      "package_version": "3.9.2",
-      "workflow_revision": 138,
+      "package_version": "3.9.3",
+      "workflow_revision": 139,
       "format": "caw.workflow.bundle.v1",
       "path": "cindy/live2d-character-factory/live2d-character-factory.caw.json",
-      "file_sha256": "abdadceb41382d946dc583fe8189f05d81aae0f3918c3b01a868ba8ac524789b",
-      "file_bytes": 5378110,
+      "file_sha256": "bafdd4f9c2ec085819b627acc3f2555999b0632160fafd76bb28b4b54aac82d9",
+      "file_bytes": 5388361,
       "node_count": 135,
       "edge_count": 213,
       "lane_count": 3,
@@ -68,7 +68,7 @@
         "bundled_toolkits": [
           {
             "id": "live2d_pipeline",
-            "target_subdir": "toolkits/live2d-pipeline-v3.9.2",
+            "target_subdir": "toolkits/live2d-pipeline-v3.9.3",
             "file_count": 108
           }
         ],
@@ -82,7 +82,7 @@
           "GEMINI_API_KEY or a private file supplied via gemini_env_file for gemini_batch_split"
         ]
       },
-      "release_notes": "3.9.2 finds FFmpeg beside the selected Python interpreter without activating the virtual environment. It detects macOS PSD2Live.app bundles and uses checksum-verified PSD2Live 4.1.4 headless downloads for macOS, Windows and Linux on arm64 and x64. Web exports report lost features. Keep the original runtime and plugins for existing PSD2Live projects. CAW 1.3.1 fixes large toolkit checks."
+      "release_notes": "3.9.3 fits eyes, brows and speaking mouths to each portrait and preserves the original lip outline and teeth. Headwear follows the fitted head. Short skirts keep visible legs. Gemini batch repairs now accept both direct and head_verified sheet paths and still verify signed sheets."
     }
   ]
 }

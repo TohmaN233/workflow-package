@@ -11,12 +11,12 @@
       "id": "live2d-character-factory-v1",
       "name": "live2d-character-factory",
       "platform": "cindy",
-      "package_version": "3.9.4",
-      "workflow_revision": 140,
+      "package_version": "3.9.5",
+      "workflow_revision": 141,
       "format": "caw.workflow.bundle.v1",
       "path": "cindy/live2d-character-factory/live2d-character-factory.caw.json",
-      "file_sha256": "e60e2f16b99086c6c23c5bebc7a710a17b8e44e4155e3747f6d77aded7cda7f5",
-      "file_bytes": 5392237,
+      "file_sha256": "a21043fba76907b7ebb67e81c29424cdb816dc503c5d9723fc4bce2be1b3a9d8",
+      "file_bytes": 5412648,
       "node_count": 135,
       "edge_count": 213,
       "lane_count": 3,
@@ -68,7 +68,7 @@
         "bundled_toolkits": [
           {
             "id": "live2d_pipeline",
-            "target_subdir": "toolkits/live2d-pipeline-v3.9.4",
+            "target_subdir": "toolkits/live2d-pipeline-v3.9.5",
             "file_count": 108
           }
         ],
@@ -82,7 +82,7 @@
           "GEMINI_API_KEY or a private file supplied via gemini_env_file for gemini_batch_split"
         ]
       },
-      "release_notes": "3.9.4 lets unapproved drafts reuse edited sheets and recover from stale repair records after toolkit updates. The workflow backs up the previous cut and can recut the draft from existing artwork. Published versions, explicitly locked parts and human approval gates remain protected."
+      "release_notes": "3.9.5 fits head attachments to the crown or face, checks native motion inheritance and keeps torso accessories with the body. The paired review shows headwear through turns, pitch, lean and return. Fixes double lash lines during blinks and standalone --paired checks on base models."
     }
   ]
 }

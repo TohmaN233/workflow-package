@@ -1,14 +1,18 @@
-# Live2D Character Factory 3.9.5 for Cindy
+# Live2D Character Factory 3.9.6 for Cindy
 
 [中文](live2d-character-factory-cindy.zh-CN.md) · [Workflow bundle](../cindy/live2d-character-factory/live2d-character-factory.caw.json) · [Version and SHA-256](../cindy/catalog.json)
 
 Build a 4K full-body or bust Live2D model from a portrait, add expressions and arm motions, or create a separate version with a different face, hairstyle or outfit.
 
-## Updating to 3.9.5
+## Updating to 3.9.6
 
-In CAW, check for updates, select 3.9.5 and sync the toolkit in the environment check. Your local model bindings stay in place. Active runs keep their original workflow. If a large toolkit triggers an argument length error, update CAW to 1.3.1 or later.
+In CAW, check for updates, select 3.9.6 and sync the toolkit in the environment check. Your local model bindings stay in place. Active runs keep their original workflow. If a large toolkit triggers an argument length error, update CAW to 1.3.1 or later.
 
-Independent accessories follow the crown, face or torso based on their group and position. Web generates a nine-pose grid for each head attachment. PSD2Live logs the motion parameters each mesh inherits. Check turns, pitch, lean and return in both players using `ear_pairs.png`, then test visibility switches in playback. This update also fixes overlapping lashes during blinks and standalone `--paired` checks on base models.
+Assembly now detects light boot lining that hides a leg or sock while preserving the front rim and overlapping trouser hems. For full-body models, compare the reference, Web and PSD2Live shoe openings side by side in `arm_proportions.png`. Eye cuts preserve cool grey sclera shadows under the upper lashes to reduce gaps that expose skin.
+
+Planning and independent review prompts are shorter. Paired base exports reuse static pixel checks when the inputs stay unchanged during that export. Both players still render fresh frames.
+
+Independent accessories follow the crown, face or torso based on their group and position. Web generates a nine-pose grid for each head attachment. PSD2Live logs the motion parameters each mesh inherits. Check turns, pitch, lean and return in both players using `ear_pairs.png`, then test visibility switches in playback.
 
 Before a new character passes base model approval, you can replace a sheet directly in `sheets/<part>.png`. If the toolkit changes, a repair record goes missing or a partial cut would distort the head-to-body ratio, the workflow can recut the draft using the existing artwork. It saves the previous cut and settings in `.caw_art/previous_draft/` and archives obsolete repair records in `.caw_art/repair_history/`.
 

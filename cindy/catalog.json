@@ -11,16 +11,16 @@
       "id": "live2d-character-factory-v1",
       "name": "live2d-character-factory",
       "platform": "cindy",
-      "package_version": "3.9.6",
-      "workflow_revision": 142,
+      "package_version": "3.9.7",
+      "workflow_revision": 143,
       "format": "caw.workflow.bundle.v1",
       "path": "cindy/live2d-character-factory/live2d-character-factory.caw.json",
-      "file_sha256": "2bdcc9e1e2b6612d2c147ef413ae66e5ad13125a763f72c835d2a1cac92e95ca",
-      "file_bytes": 5413180,
+      "file_sha256": "fc531a0631385d7b45e796813b4689aac2d59e5a322a3455faefcd015f232e19",
+      "file_bytes": 5424599,
       "node_count": 135,
       "edge_count": 213,
       "lane_count": 3,
-      "bundled_asset_count": 109,
+      "bundled_asset_count": 114,
       "license": "AGPL-3.0",
       "upstream_projects": [
         {
@@ -68,8 +68,8 @@
         "bundled_toolkits": [
           {
             "id": "live2d_pipeline",
-            "target_subdir": "toolkits/live2d-pipeline-v3.9.6",
-            "file_count": 109
+            "target_subdir": "toolkits/live2d-pipeline-v3.9.7",
+            "file_count": 114
           }
         ],
         "runtime_tools": [
@@ -82,7 +82,7 @@
           "GEMINI_API_KEY or a private file supplied via gemini_env_file for gemini_batch_split"
         ]
       },
-      "release_notes": "3.9.6 preserves visible socks and legs at shoe openings and cool sclera shadows beneath upper lashes. Both players now show shoe openings for comparison with the reference. Shorter planning and review instructions remove overlap. Unchanged base pixels are checked once per paired export while both players still render fresh frames."
+      "release_notes": "3.9.7 consolidates stacked planning, sheet-backend, art-queue, visual-audit and repair checklists into five bundled docs/*.md reference files, cutting workflow prompt volume by ~83% (~301K to ~50K chars) and pruning unused input bindings to eliminate prompt snowballing across long sessions."
     }
   ]
 }

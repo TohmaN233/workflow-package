@@ -1,16 +1,16 @@
-# Live2D Character Factory 3.9.6 for Cindy
+# Live2D Character Factory 3.9.7 for Cindy
 
 [中文](live2d-character-factory-cindy.zh-CN.md) · [Workflow bundle](../cindy/live2d-character-factory/live2d-character-factory.caw.json) · [Version and SHA-256](../cindy/catalog.json)
 
 Build a 4K full-body or bust Live2D model from a portrait, add expressions and arm motions, or create a separate version with a different face, hairstyle or outfit.
 
-## Updating to 3.9.6
+## Updating to 3.9.7
 
-In CAW, check for updates, select 3.9.6 and sync the toolkit in the environment check. Your local model bindings stay in place. Active runs keep their original workflow. If a large toolkit triggers an argument length error, update CAW to 1.3.1 or later.
+In CAW, check for updates, select 3.9.7 and sync the toolkit in the environment check. Your local model bindings stay in place. Active runs keep their original workflow. If a large toolkit triggers an argument length error, update CAW to 1.3.1 or later.
 
-Assembly now detects light boot lining that hides a leg or sock while preserving the front rim and overlapping trouser hems. For full-body models, compare the reference, Web and PSD2Live shoe openings side by side in `arm_proportions.png`. Eye cuts preserve cool grey sclera shadows under the upper lashes to reduce gaps that expose skin.
+Long per-part checklists for layer planning, backend sheets, art queues, visual audit and repair are consolidated into five bundled reference documents under `docs/*.md` (`layer_plan.md`, `backends_and_sheets.md`, `art_queue.md`, `visual_audit.md` and `repair_handbook.md`). Step and verifier prompts keep only the active step goals, bound inputs and on-demand doc pointers (reducing total workflow prompt text from ~301K to ~50K characters, ~83% smaller) and drop unused input bindings to prevent prompt snowballing across long repair loops.
 
-Planning and independent review prompts are shorter. Paired base exports reuse static pixel checks when the inputs stay unchanged during that export. Both players still render fresh frames.
+Assembly detects light boot lining that hides a leg or sock while preserving the front rim and overlapping trouser hems. For full-body models, compare the reference, Web and PSD2Live shoe openings side by side in `arm_proportions.png`. Eye cuts preserve cool grey sclera shadows under the upper lashes to reduce gaps that expose skin. Paired base exports reuse static pixel checks when the inputs stay unchanged during that export while both players still render fresh frames.
 
 Independent accessories follow the crown, face or torso based on their group and position. Web generates a nine-pose grid for each head attachment. PSD2Live logs the motion parameters each mesh inherits. Check turns, pitch, lean and return in both players using `ear_pairs.png`, then test visibility switches in playback.
 
